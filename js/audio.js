@@ -12,8 +12,8 @@ export class BengaliWeddingAudio {
     this.sfxGain = null;
     this.noiseBuffer = null;
 
-    // Lazy-loaded CC0 vibrant Hindustani festive instrumental
-    this.mp3Path = './assets/audio/ambient-wedding.mp3?v=9';
+    // Lazy-loaded Public Domain (1912 restored) Indian Shahnai & Nakkarahu (Raag Bhairav)
+    this.mp3Path = './assets/audio/ambient-wedding.mp3?v=12';
 
     if (this.buttonEl) {
       this.buttonEl.hidden = !this.mp3Path;
@@ -162,7 +162,7 @@ export class BengaliWeddingAudio {
     this.updateUi();
 
     let count = 0;
-    const targetVol = 0.42;
+    const targetVol = 0.38;
     const fade = setInterval(() => {
       if (!this.audioEl || !this.isMusicPlaying) {
         clearInterval(fade);
@@ -198,8 +198,8 @@ export class BengaliWeddingAudio {
     this.buttonEl.classList.toggle('is-playing', this.isMusicPlaying);
     this.buttonEl.setAttribute(
       'aria-label',
-      this.isMusicPlaying ? 'Pause background music' : 'Play background music'
+      this.isMusicPlaying ? 'Pause Shehnai music' : 'Play Shehnai music'
     );
-    this.labelEl.textContent = this.isMusicPlaying ? 'Music On' : 'Music Off';
+    this.labelEl.textContent = this.isMusicPlaying ? 'Shehnai On' : 'Shehnai Off';
   }
 }
