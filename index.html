@@ -24,8 +24,8 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="./css/tokens.css?v=8" />
-    <link rel="stylesheet" href="./css/main.css?v=8" />
+    <link rel="stylesheet" href="./css/tokens.css?v=9" />
+    <link rel="stylesheet" href="./css/main.css?v=9" />
   </head>
 
   <body>
@@ -129,6 +129,67 @@
             stroke-linejoin="round"
           />
           <path d="M10 26 H22" stroke="#c99e3f" stroke-width="2" stroke-linecap="round" />
+        </g>
+
+        <!-- Glowing Traditional Clay Diya / Pradip -->
+        <g id="icon-diya">
+          <path
+            d="M16 4 C19 9, 20 13, 16 16 C12 13, 13 9, 16 4 Z"
+            fill="#ffcf54"
+            class="diya-flame"
+          />
+          <path d="M16 8 C17.5 10.5, 17.8 13, 16 15 C14.2 13, 14.5 10.5, 16 8 Z" fill="#fff6cc" />
+          <path
+            d="M5 18 C7 25, 25 25, 27 18 C22 20, 10 20, 5 18 Z"
+            fill="#a61c24"
+            stroke="#c99e3f"
+            stroke-width="1.3"
+          />
+          <ellipse cx="16" cy="18" rx="11" ry="2.2" fill="#e5b34b" />
+        </g>
+
+        <!-- Bridal Palki (Palanquin) Silhouette -->
+        <g id="icon-palki">
+          <line x1="2" y1="22" x2="78" y2="22" stroke="#8c661c" stroke-width="2.2" stroke-linecap="round" />
+          <path
+            d="M18 11 C28 4, 52 4, 62 11 L60 22 L20 22 Z"
+            fill="#a61c24"
+            stroke="#ebd07c"
+            stroke-width="1.3"
+          />
+          <path d="M26 11 H54 M28 22 V13 M52 22 V13" stroke="#f4d77b" stroke-width="1.1" />
+          <rect x="31" y="13" width="18" height="9" rx="2" fill="#fdf7ea" opacity="0.92" />
+          <circle cx="40" cy="4.5" r="2.2" fill="#ebd07c" />
+        </g>
+
+        <!-- Sacred Shankha (Conch Shell) -->
+        <g id="icon-shankha">
+          <path
+            d="M8 16 C10 8, 22 6, 30 12 C34 15, 34 19, 28 22 C20 25, 10 22, 8 16 Z"
+            fill="#fffdf8"
+            stroke="#a61c24"
+            stroke-width="1.4"
+          />
+          <path
+            d="M14 12 C18 10, 24 12, 26 16 C23 19, 17 19, 14 16"
+            fill="none"
+            stroke="#c99e3f"
+            stroke-width="1.3"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <!-- Mangal Ghat (Kalash with Mango Leaves & Coconut) -->
+        <g id="icon-mangal-ghat">
+          <path d="M12 12 L18 5 L20 12 M20 12 L22 4 L25 12 M25 12 L28 6 L27 13" fill="#6f8033" />
+          <circle cx="20" cy="12" r="5" fill="#9a5c28" stroke="#c99e3f" stroke-width="1" />
+          <path
+            d="M12 16 C10 24, 13 30, 20 30 C27 30, 30 24, 28 16 Z"
+            fill="#c99e3f"
+            stroke="#a61c24"
+            stroke-width="1.4"
+          />
+          <path d="M16 21 H24 M20 18 V26" stroke="#a61c24" stroke-width="1.3" stroke-linecap="round" />
         </g>
 
         <g id="icon-toran">
@@ -263,9 +324,17 @@
           <p class="window-names">Kaustabh &amp; Sneha</p>
           <p class="window-names-bn">কৌস্তভ ও স্নেহা</p>
 
-          <svg class="curtain-gathchora" width="40" height="22" viewBox="0 0 44 24" aria-hidden="true">
-            <use href="#icon-gathchora" />
-          </svg>
+          <div class="curtain-diya-row" aria-hidden="true">
+            <svg class="diya-svg" width="24" height="22" viewBox="0 0 32 28">
+              <use href="#icon-diya" />
+            </svg>
+            <svg class="curtain-gathchora" width="40" height="22" viewBox="0 0 44 24">
+              <use href="#icon-gathchora" />
+            </svg>
+            <svg class="diya-svg" width="24" height="22" viewBox="0 0 32 28">
+              <use href="#icon-diya" />
+            </svg>
+          </div>
         </div>
 
         <div class="curtain-address-pill">
@@ -477,14 +546,20 @@
               </svg>
 
               <div class="butterfly-header stagger-1">
-                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <svg class="diya-svg" width="22" height="20" viewBox="0 0 32 28" aria-hidden="true">
+                  <use href="#icon-diya" />
+                </svg>
+                <svg class="butterfly-svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
                   <use href="#icon-butterfly" />
                 </svg>
                 <span id="bengali-heading" class="leaf-badge leaf-badge--bn">
                   ॥ শুভ প্রীতিভোজ ॥
                 </span>
-                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <svg class="butterfly-svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
                   <use href="#icon-butterfly" />
+                </svg>
+                <svg class="diya-svg" width="22" height="20" viewBox="0 0 32 28" aria-hidden="true">
+                  <use href="#icon-diya" />
                 </svg>
               </div>
 
@@ -496,14 +571,16 @@
 
                 <p>শ্রী চন্দন কুমার ভৌমিক ও শ্রীমতী কবিতা ভৌমিক-এর জ্যেষ্ঠ পুত্র</p>
 
-                <p class="bn-couple-names">
-                  কৌস্তভ-এর<br />
-                  <span style="font-size: 0.98rem; font-weight: 400; color: var(--ink-secondary)">
-                    সহিত
-                  </span>
-                  <br />
-                  স্নেহা-র
-                </p>
+                <div class="bn-couple-medallion">
+                  <p class="bn-couple-names">
+                    কৌস্তভ-এর<br />
+                    <span style="font-size: 0.98rem; font-weight: 400; color: var(--ink-secondary)">
+                      সহিত
+                    </span>
+                    <br />
+                    স্নেহা-র
+                  </p>
+                </div>
 
                 <p class="bn-parent-note">
                   (ব্যারাকপুর নিবাসী শ্রীযুক্ত সুবীর ভট্টাচার্য্য ও শ্রীমতী মৌসুমী ভট্টাচার্য্য-এর
@@ -512,9 +589,13 @@
 
                 <p>শুভ পরিণয় সুসম্পন্ন হইবে।</p>
 
-                <svg class="divider-alpona" viewBox="0 0 140 18" aria-hidden="true">
-                  <use href="#icon-alpona-divider" />
-                </svg>
+                <!-- Gliding Bridal Palki Procession -->
+                <div class="palki-procession stagger-3" aria-hidden="true">
+                  <div class="palki-road"></div>
+                  <svg class="palki-mover" width="66" height="26" viewBox="0 0 80 30">
+                    <use href="#icon-palki" />
+                  </svg>
+                </div>
 
                 <p class="stagger-3">
                   এতদুপলক্ষে<br />
@@ -555,12 +636,18 @@
               </svg>
 
               <div class="butterfly-header stagger-1">
-                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <svg class="diya-svg" width="22" height="20" viewBox="0 0 32 28" aria-hidden="true">
+                  <use href="#icon-diya" />
+                </svg>
+                <svg class="butterfly-svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
                   <use href="#icon-butterfly" />
                 </svg>
                 <span class="leaf-badge">Invitation</span>
-                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <svg class="butterfly-svg" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
                   <use href="#icon-butterfly" />
+                </svg>
+                <svg class="diya-svg" width="22" height="20" viewBox="0 0 32 28" aria-hidden="true">
+                  <use href="#icon-diya" />
                 </svg>
               </div>
 
@@ -591,11 +678,20 @@
                   PALLY, BARRACKPORE)
                 </p>
 
-                <svg class="divider-alpona" viewBox="0 0 140 18" aria-hidden="true">
-                  <use href="#icon-alpona-divider" />
-                </svg>
+                <!-- Sacred Shankha & Mangal Ghat Vignette -->
+                <div class="mangal-vignette stagger-3" aria-hidden="true">
+                  <svg class="shankha-float" width="34" height="24" viewBox="0 0 40 28">
+                    <use href="#icon-shankha" />
+                  </svg>
+                  <svg class="ghat-glow" width="34" height="32" viewBox="0 0 40 36">
+                    <use href="#icon-mangal-ghat" />
+                  </svg>
+                  <svg class="shankha-float shankha-float--flip" width="34" height="24" viewBox="0 0 40 28">
+                    <use href="#icon-shankha" />
+                  </svg>
+                </div>
 
-                <div class="en-date-box stagger-3">
+                <div class="en-date-box en-date-box--shimmer stagger-3">
                   <div class="month-day">WEDNESDAY, 24 FEBRUARY 2027</div>
                   <div class="time-note">In the Evening &bull; 7:00 PM IST Onwards</div>
                 </div>
@@ -766,6 +862,6 @@
       </footer>
     </main>
 
-    <script type="module" src="./js/app.js?v=8"></script>
+    <script type="module" src="./js/app.js?v=9"></script>
   </body>
 </html>

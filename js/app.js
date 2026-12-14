@@ -1,6 +1,6 @@
-import { downloadIcsEvent, getGoogleCalendarUrl } from './calendar.js?v=8';
-import { BengaliWeddingAudio } from './audio.js?v=8';
-import { decodeInviteToken } from './invite-token.js?v=8';
+import { downloadIcsEvent, getGoogleCalendarUrl } from './calendar.js?v=9';
+import { BengaliWeddingAudio } from './audio.js?v=9';
+import { decodeInviteToken } from './invite-token.js?v=9';
 
 // Reception target: Wednesday, 24 February 2027, 7:00 PM IST (+05:30)
 const RECEPTION_TIMESTAMP = new Date('2027-02-24T19:00:00+05:30').getTime();

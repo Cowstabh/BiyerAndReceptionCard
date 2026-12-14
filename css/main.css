@@ -435,9 +435,46 @@ body {
   color: var(--ink-secondary);
 }
 
-.curtain-gathchora {
+.curtain-diya-row {
   margin: 0.35rem auto 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.curtain-gathchora {
+  margin: 0;
   display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .diya-svg {
+    filter: drop-shadow(0 0 6px rgba(255, 207, 84, 0.7));
+    animation: diyaBob 2.2s ease-in-out infinite alternate;
+  }
+  .butterfly-svg {
+    animation: butterflyFlutter 2.6s ease-in-out infinite alternate;
+  }
+  .primary-btn {
+    animation: ctaGlow 2.8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes diyaBob {
+  0% { transform: scale(0.96); filter: drop-shadow(0 0 4px rgba(255, 207, 84, 0.55)); }
+  100% { transform: scale(1.06); filter: drop-shadow(0 0 10px rgba(255, 185, 45, 0.92)); }
+}
+
+@keyframes butterflyFlutter {
+  0% { transform: translateY(0) scaleX(1); }
+  50% { transform: translateY(-2px) scaleX(0.76); }
+  100% { transform: translateY(1px) scaleX(1); }
+}
+
+@keyframes ctaGlow {
+  0% { box-shadow: 0 12px 28px rgba(18, 2, 4, 0.45), 0 0 16px rgba(244, 215, 123, 0.28); }
+  100% { box-shadow: 0 14px 30px rgba(18, 2, 4, 0.5), 0 0 32px rgba(244, 215, 123, 0.62); }
 }
 
 .curtain-address-pill {
@@ -1095,12 +1132,60 @@ body {
   font-weight: 600;
 }
 
+.bn-couple-medallion {
+  margin: 0.45rem auto;
+  padding: 0.55rem 1rem;
+  max-width: 280px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 252, 244, 0.95) 0%, rgba(248, 232, 198, 0.65) 100%);
+  border: 1.5px solid rgba(201, 158, 63, 0.7);
+  box-shadow: 0 4px 14px rgba(166, 28, 36, 0.08);
+}
+
 .bn-couple-names {
-  margin: 0.5rem 0;
+  margin: 0;
   font-size: clamp(1.3rem, 4vw, 1.56rem);
   font-weight: 700;
   color: var(--sindoor);
-  line-height: 1.4;
+  line-height: 1.38;
+}
+
+/* Gliding Bridal Palki Procession on Page 3 */
+.palki-procession {
+  position: relative;
+  height: 34px;
+  margin: 0.65rem auto;
+  max-width: 310px;
+  overflow: hidden;
+}
+
+.palki-road {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 5px;
+  border-bottom: 1.5px dashed rgba(166, 28, 36, 0.38);
+}
+
+.palki-mover {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .book-page.is-active .palki-mover {
+    animation: palkiGlide 7.5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes palkiGlide {
+  0% { transform: translateX(-115px) translateY(0); }
+  25% { transform: translateX(-45px) translateY(-1.5px); }
+  50% { transform: translateX(0px) translateY(0); }
+  75% { transform: translateX(45px) translateY(-1.5px); }
+  100% { transform: translateX(115px) translateY(0); }
 }
 
 .bn-parent-note {
@@ -1176,12 +1261,68 @@ body {
   margin: 0.4rem auto;
 }
 
+/* Sacred Shankha & Mangal Ghat Vignette on Page 4 */
+.mangal-vignette {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0.45rem auto 0.2rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shankha-float {
+    animation: shankhaSway 3.2s ease-in-out infinite alternate;
+  }
+  .shankha-float--flip {
+    transform: scaleX(-1);
+    animation: shankhaSwayFlip 3.2s ease-in-out infinite alternate;
+  }
+  .ghat-glow {
+    animation: diyaBob 2.6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes shankhaSway {
+  from { transform: translateY(0) rotate(-3deg); }
+  to { transform: translateY(-2px) rotate(3deg); }
+}
+
+@keyframes shankhaSwayFlip {
+  from { transform: scaleX(-1) translateY(0) rotate(-3deg); }
+  to { transform: scaleX(-1) translateY(-2px) rotate(3deg); }
+}
+
 .en-date-box {
-  margin: 0.75rem auto 0;
+  position: relative;
+  overflow: hidden;
+  margin: 0.55rem auto 0;
   padding: 0.65rem 1rem;
   max-width: 340px;
   border-top: 1px solid rgba(201, 158, 63, 0.65);
   border-bottom: 1px solid rgba(201, 158, 63, 0.65);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .book-page.is-active .en-date-box--shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 28%,
+      rgba(244, 215, 123, 0.42) 50%,
+      transparent 72%
+    );
+    transform: translateX(-115%);
+    animation: dateSheen 4.8s ease-in-out 0.6s infinite;
+    pointer-events: none;
+  }
+}
+
+@keyframes dateSheen {
+  0%, 45% { transform: translateX(-115%); }
+  85%, 100% { transform: translateX(115%); }
 }
 
 .en-date-box .month-day {

@@ -12,8 +12,8 @@ export class BengaliWeddingAudio {
     this.sfxGain = null;
     this.noiseBuffer = null;
 
-    // Lazy-loaded CC0 soothing & uplifting wedding soundtrack
-    this.mp3Path = './assets/audio/ambient-wedding.mp3?v=6';
+    // Lazy-loaded CC0 vibrant Hindustani festive instrumental
+    this.mp3Path = './assets/audio/ambient-wedding.mp3?v=9';
 
     if (this.buttonEl) {
       this.buttonEl.hidden = !this.mp3Path;
@@ -162,7 +162,7 @@ export class BengaliWeddingAudio {
     this.updateUi();
 
     let count = 0;
-    const targetVol = 0.36;
+    const targetVol = 0.42;
     const fade = setInterval(() => {
       if (!this.audioEl || !this.isMusicPlaying) {
         clearInterval(fade);
