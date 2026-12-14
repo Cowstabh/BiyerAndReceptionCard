@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en" data-theme="reception">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Host Invite Link Generator — Kaustabh &amp; Sneha</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+Bengali:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/tokens.css?v=4" />
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        padding: 1.5rem 1rem 2.5rem;
+        background: linear-gradient(165deg, #f8edd9 0%, #efdab8 100%);
+        color: var(--ink-primary);
+        font-family: var(--font-sans-en);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .panel {
+        width: min(100%, 540px);
+        padding: 1.65rem 1.35rem;
+        border-radius: 18px;
+        background: var(--bg-card);
+        border: 2px solid var(--gold);
+        box-shadow: var(--shadow-card);
+      }
+
+      .eyebrow {
+        margin: 0 0 0.25rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--olive);
+      }
+
+      h1 {
+        margin: 0 0 0.35rem;
+        font-family: var(--font-display);
+        font-size: 1.45rem;
+        color: var(--sindoor-deep);
+      }
+
+      .subtitle {
+        margin: 0 0 1.2rem;
+        font-size: 0.85rem;
+        color: var(--ink-secondary);
+        line-height: 1.5;
+      }
+
+      label,
+      .field-label {
+        display: block;
+        margin-bottom: 0.38rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--ink-primary);
+      }
+
+      .name-input {
+        width: 100%;
+        padding: 0.76rem 0.92rem;
+        border-radius: 12px;
+        border: 1.5px solid rgba(166, 28, 36, 0.35);
+        background: #fffdf8;
+        color: var(--ink-primary);
+        font-family: var(--font-sans-en);
+        font-size: 0.94rem;
+        margin-bottom: 0.9rem;
+      }
+
+      .name-input:focus {
+        outline: 2px solid var(--sindoor);
+        border-color: var(--sindoor);
+      }
+
+      .tone-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.45rem;
+        margin-bottom: 0.95rem;
+      }
+
+      .tone-btn {
+        border: 1px solid rgba(166, 28, 36, 0.32);
+        background: #fffaf0;
+        color: var(--ink-secondary);
+        border-radius: 10px;
+        padding: 0.52rem 0.4rem;
+        font-family: var(--font-sans-en);
+        font-size: 0.76rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+      }
+
+      .tone-btn[aria-pressed="true"] {
+        background: var(--sindoor);
+        color: var(--ink-on-dark);
+        border-color: var(--gold-dark);
+      }
+
+      .url-box {
+        padding: 0.72rem 0.88rem;
+        border-radius: 12px;
+        background: rgba(247, 227, 181, 0.45);
+        border: 1px dashed rgba(140, 102, 28, 0.55);
+        font-size: 0.76rem;
+        color: var(--ink-secondary);
+        word-break: break-all;
+        margin-bottom: 0.9rem;
+      }
+
+      .btn-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.55rem;
+      }
+
+      @media (min-width: 460px) {
+        .btn-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.72rem 1rem;
+        border-radius: 12px;
+        border: 1px solid rgba(166, 28, 36, 0.35);
+        background: #fffaf0;
+        color: var(--sindoor-deep);
+        font-family: var(--font-sans-en);
+        font-size: 0.84rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .btn--primary {
+        background: linear-gradient(135deg, var(--sindoor) 0%, #86141b 100%);
+        color: var(--ink-on-dark);
+        border-color: var(--gold-dark);
+      }
+
+      .btn--wa {
+        grid-column: 1 / -1;
+        background: #1f7a43;
+        color: #fff;
+        border-color: #165a31;
+      }
+
+      .status {
+        min-height: 1.25em;
+        margin: 0.65rem 0 0;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--olive);
+        text-align: center;
+      }
+
+      .history-wrap {
+        margin-top: 1.35rem;
+        padding-top: 1.1rem;
+        border-top: 1px solid rgba(201, 158, 63, 0.45);
+      }
+
+      .history-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 0.65rem;
+      }
+
+      .history-header h2 {
+        margin: 0;
+        font-size: 0.84rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+
+      .history-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .history-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.55rem 0.75rem;
+        border-radius: 10px;
+        background: rgba(255, 250, 240, 0.9);
+        border: 1px solid rgba(201, 158, 63, 0.4);
+        font-size: 0.84rem;
+      }
+
+      .history-actions {
+        display: flex;
+        gap: 0.35rem;
+        flex: none;
+      }
+
+      .mini-btn {
+        border: 1px solid rgba(166, 28, 36, 0.3);
+        background: #fff;
+        color: var(--sindoor-deep);
+        border-radius: 8px;
+        padding: 0.28rem 0.55rem;
+        font-size: 0.74rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="panel">
+      <p class="eyebrow">Host Configuration Tool (Private)</p>
+      <h1>Personal Invite Generator</h1>
+      <p class="subtitle">
+        Create a constant, locked invitation link addressed personally to each guest or family—so
+        even when we cannot visit in person, the card feels handed directly to them.
+      </p>
+
+      <label for="guest-name-input">Invitee / Family Name (English or বাংলা)</label>
+      <input
+        id="guest-name-input"
+        class="name-input"
+        type="text"
+        maxlength="64"
+        placeholder="e.g. Sri Anirban Sen &amp; Family"
+        autocomplete="off"
+      />
+
+      <span class="field-label">Salutation Tone</span>
+      <div class="tone-row" role="group" aria-label="Salutation tone">
+        <button type="button" class="tone-btn" data-tone="family" aria-pressed="true">
+          Family &amp; Relatives
+        </button>
+        <button type="button" class="tone-btn" data-tone="elder" aria-pressed="false">
+          Elders (শ্রদ্ধেয়)
+        </button>
+        <button type="button" class="tone-btn" data-tone="friend" aria-pressed="false">
+          Friends (প্রিয়)
+        </button>
+      </div>
+
+      <label for="guest-note-input">Optional Personal Line (P.S.)</label>
+      <input
+        id="guest-note-input"
+        class="name-input"
+        type="text"
+        maxlength="110"
+        placeholder="e.g. Waiting to celebrate together on the 24th!"
+        autocomplete="off"
+      />
+
+      <div id="generated-url" class="url-box" aria-live="polite"></div>
+
+      <div class="btn-grid">
+        <button id="btn-copy" type="button" class="btn btn--primary">Copy Invite Link</button>
+        <a
+          id="btn-preview"
+          href="./index.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn"
+        >
+          Preview Card ↗
+        </a>
+        <a
+          id="btn-whatsapp"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--wa"
+        >
+          Send Personal WhatsApp Invite
+        </a>
+      </div>
+
+      <p id="copy-status" class="status" aria-live="polite"></p>
+
+      <section class="history-wrap" aria-label="Recent generated links">
+        <div class="history-header">
+          <h2>Saved Guest Links (<span id="history-count">0</span>)</h2>
+          <button id="btn-clear-history" type="button" class="mini-btn">Clear</button>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+      </section>
+    </main>
+
+    <script type="module">
+      import { encodeInviteToken } from './js/invite-token.js?v=4';
+
+      const STORAGE_KEY = 'ks_reception_invites_v1';
+      const inputEl = document.getElementById('guest-name-input');
+      const noteEl = document.getElementById('guest-note-input');
+      const toneBtns = Array.from(document.querySelectorAll('.tone-btn'));
+      const urlBox = document.getElementById('generated-url');
+      const copyBtn = document.getElementById('btn-copy');
+      const previewLink = document.getElementById('btn-preview');
+      const waLink = document.getElementById('btn-whatsapp');
+      const statusEl = document.getElementById('copy-status');
+      const historyList = document.getElementById('history-list');
+      const historyCount = document.getElementById('history-count');
+      const clearBtn = document.getElementById('btn-clear-history');
+
+      let currentTone = 'family';
+
+      function getBaseInviteUrl() {
+        return new URL('./index.html', window.location.href).href.split('?')[0];
+      }
+
+      function buildInviteUrl(name, tone, note) {
+        const base = getBaseInviteUrl();
+        const token = encodeInviteToken(name, tone, note);
+        return token ? `${base}?to=${encodeURIComponent(token)}` : base;
+      }
+
+      function buildWhatsAppHref(name, url) {
+        const clean = name.trim();
+        const greeting = clean ? `নমস্কার ${clean},` : 'নমস্কার,';
+        const text =
+          `${greeting}\n\n` +
+          `As we could not visit you in person to hand over the card, Sri Chandan Kumar Bhowmick & Srimati Kabita Bhowmick ` +
+          `warmly invite you to the Wedding Reception (প্রীতিভোজ) of Kaustabh & Sneha ` +
+          `on Wednesday, 24 February 2027 (7:00 PM IST) at R. P. Banquet, Palta.\n\n` +
+          `Please open your personal invitation here:\n${url}`;
+        return `https://wa.me/?text=${encodeURIComponent(text)}`;
+      }
+
+      function loadHistory() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        } catch {
+          return [];
+        }
+      }
+
+      function saveHistoryEntry(name, url) {
+        const clean = name.trim();
+        if (!clean) return;
+        const items = loadHistory().filter((item) => item.name !== clean);
+        items.unshift({ name: clean, url });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 150)));
+        renderHistory();
+      }
+
+      function renderHistory() {
+        const items = loadHistory();
+        historyCount.textContent = String(items.length);
+        historyList.innerHTML = '';
+
+        items.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'history-item';
+
+          const span = document.createElement('span');
+          span.textContent = item.name;
+          li.appendChild(span);
+
+          const actions = document.createElement('div');
+          actions.className = 'history-actions';
+
+          const copyOne = document.createElement('button');
+          copyOne.type = 'button';
+          copyOne.className = 'mini-btn';
+          copyOne.textContent = 'Copy';
+          copyOne.addEventListener('click', () => copyUrl(item.url, item.name));
+
+          const openOne = document.createElement('a');
+          openOne.className = 'mini-btn';
+          openOne.style.textDecoration = 'none';
+          openOne.href = item.url;
+          openOne.target = '_blank';
+          openOne.rel = 'noopener noreferrer';
+          openOne.textContent = 'Open';
+
+          actions.appendChild(copyOne);
+          actions.appendChild(openOne);
+          li.appendChild(actions);
+          historyList.appendChild(li);
+        });
+      }
+
+      async function copyUrl(url, name) {
+        try {
+          await navigator.clipboard.writeText(url);
+          statusEl.textContent = name
+            ? `Copied locked invite link for "${name}"!`
+            : 'Copied default invite link!';
+        } catch {
+          statusEl.textContent = 'Select and copy the URL box above.';
+        }
+      }
+
+      function updateView() {
+        const name = inputEl.value;
+        const note = noteEl.value;
+        const url = buildInviteUrl(name, currentTone, note);
+        urlBox.textContent = url;
+        previewLink.href = url;
+        waLink.href = buildWhatsAppHref(name, url);
+        statusEl.textContent = '';
+      }
+
+      toneBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentTone = btn.getAttribute('data-tone') || 'family';
+          toneBtns.forEach((b) =>
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false')
+          );
+          updateView();
+        });
+      });
+
+      inputEl.addEventListener('input', updateView);
+      noteEl.addEventListener('input', updateView);
+
+      copyBtn.addEventListener('click', () => {
+        const name = inputEl.value.trim();
+        const url = buildInviteUrl(name, currentTone, noteEl.value);
+        if (name) saveHistoryEntry(name, url);
+        copyUrl(url, name);
+      });
+
+      waLink.addEventListener('click', () => {
+        const name = inputEl.value.trim();
+        const url = buildInviteUrl(name, currentTone, noteEl.value);
+        if (name) saveHistoryEntry(name, url);
+      });
+
+      clearBtn.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        renderHistory();
+      });
+
+      updateView();
+      renderHistory();
+    </script>
+  </body>
+</html>
