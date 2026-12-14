@@ -1,6 +1,6 @@
-import { downloadIcsEvent, getGoogleCalendarUrl } from './calendar.js?v=7';
-import { BengaliWeddingAudio } from './audio.js?v=7';
-import { decodeInviteToken } from './invite-token.js?v=7';
+import { downloadIcsEvent, getGoogleCalendarUrl } from './calendar.js?v=8';
+import { BengaliWeddingAudio } from './audio.js?v=8';
+import { decodeInviteToken } from './invite-token.js?v=8';
 
 // Reception target: Wednesday, 24 February 2027, 7:00 PM IST (+05:30)
 const RECEPTION_TIMESTAMP = new Date('2027-02-24T19:00:00+05:30').getTime();
@@ -110,28 +110,39 @@ function initCalendarLinks() {
   if (gcalLink) gcalLink.href = getGoogleCalendarUrl();
 }
 
-function initAmbientPetals() {
+function initAtmosphere() {
   const layer = document.getElementById('petal-layer');
   if (!layer) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const colors = ['#e67e22', '#f1b24a', '#c0392b', '#f5cba7'];
-  for (let i = 0; i < 8; i += 1) {
+  const colors = ['#e67e22', '#f1b24a', '#f4d77b', '#f5cba7'];
+  for (let i = 0; i < 7; i += 1) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 20 20');
-    svg.setAttribute('width', String(14 + (i % 3) * 4));
-    svg.setAttribute('height', String(14 + (i % 3) * 4));
+    svg.setAttribute('width', String(13 + (i % 3) * 3));
+    svg.setAttribute('height', String(13 + (i % 3) * 3));
     svg.classList.add('ambient-petal');
-    svg.style.left = `${8 + i * 12}%`;
-    svg.style.setProperty('--dur', `${11 + (i % 4) * 2.5}s`);
-    svg.style.setProperty('--delay', `${i * 1.4}s`);
-    svg.style.setProperty('--drift-x', `${i % 2 === 0 ? 42 : -36}px`);
+    svg.style.left = `${8 + i * 13}%`;
+    svg.style.setProperty('--dur', `${12 + (i % 4) * 2.5}s`);
+    svg.style.setProperty('--delay', `${i * 1.6}s`);
+    svg.style.setProperty('--drift-x', `${i % 2 === 0 ? 40 : -36}px`);
 
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     path.setAttribute('d', 'M10 1 C15 5, 17 12, 10 19 C3 12, 5 5, 10 1 Z');
     path.setAttribute('fill', colors[i % colors.length]);
     svg.appendChild(path);
     layer.appendChild(svg);
+  }
+
+  // Rising golden Jonaki light motes over deep crimson backdrop
+  for (let i = 0; i < 10; i += 1) {
+    const spark = document.createElement('span');
+    spark.className = 'jonaki-spark';
+    spark.style.left = `${6 + i * 9.5}%`;
+    spark.style.setProperty('--dur', `${8 + (i % 4) * 2.2}s`);
+    spark.style.setProperty('--delay', `${i * 0.9}s`);
+    spark.style.setProperty('--drift-x', `${i % 2 === 0 ? 24 : -22}px`);
+    layer.appendChild(spark);
   }
 }
 
@@ -180,15 +191,10 @@ function initBookController(audio) {
       }
     });
 
-    if (prevBtn) {
-      prevBtn.disabled = currentIdx === 0;
-    }
+    if (prevBtn) prevBtn.disabled = currentIdx === 0;
     if (nextBtn && nextLabel) {
-      if (currentIdx >= pages.length - 1) {
-        nextLabel.textContent = 'Start Again ↺';
-      } else {
-        nextLabel.textContent = `${PAGE_LABELS[currentIdx + 1]} →`;
-      }
+      nextLabel.textContent =
+        currentIdx >= pages.length - 1 ? 'Start Again ↺' : `${PAGE_LABELS[currentIdx + 1]} →`;
     }
     if (counterEl) {
       counterEl.textContent = `Page ${currentIdx + 1} of ${pages.length}`;
@@ -204,7 +210,6 @@ function initBookController(audio) {
     const outPage = pages[currentIdx];
     const inPage = pages[targetIdx];
 
-    // Play realistic parchment page-turning sound on both forward & backward turns
     audio.playPageTurn(direction);
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -224,7 +229,6 @@ function initBookController(audio) {
 
     outPage.classList.remove('is-active');
     outPage.classList.add('is-animating-out', outClass);
-
     inPage.classList.add('is-active', 'is-animating-in', inClass);
 
     setTimeout(() => {
@@ -254,15 +258,13 @@ function initBookController(audio) {
     });
   }
 
-  // Keyboard arrow navigation
   document.addEventListener('keydown', (e) => {
-    const envelope = document.getElementById('envelope-stage');
-    if (envelope && !envelope.classList.contains('is-opened')) return;
+    const curtain = document.getElementById('curtain-stage');
+    if (curtain && !curtain.classList.contains('is-opened')) return;
     if (e.key === 'ArrowRight') goToPage(currentIdx + 1, 'forward');
     if (e.key === 'ArrowLeft') goToPage(currentIdx - 1, 'backward');
   });
 
-  // Mobile horizontal swipe support
   if (bookViewport) {
     let touchStartX = 0;
     let touchStartY = 0;
@@ -291,10 +293,10 @@ function initBookController(audio) {
   updateControls();
 }
 
-function initEnvelopeAndBlessings(audio) {
-  const envelopeStage = document.getElementById('envelope-stage');
+function initCurtainAndBlessings(audio) {
+  const curtainStage = document.getElementById('curtain-stage');
   const openBtn = document.getElementById('open-invite-btn');
-  const waxSealBtn = document.getElementById('wax-seal-btn');
+  const medallionBtn = document.getElementById('medallion-trigger');
   const topBar = document.getElementById('top-bar');
   const audioBtn = document.getElementById('audio-toggle');
   const blessingBtn = document.getElementById('btn-blessing');
@@ -305,24 +307,23 @@ function initEnvelopeAndBlessings(audio) {
   }
 
   let hasOpened = false;
-  const openEnvelope = () => {
-    if (hasOpened || !envelopeStage) return;
+  const partCurtains = () => {
+    if (hasOpened || !curtainStage) return;
     hasOpened = true;
 
-    // Unlock Web Audio synchronously inside user tap
     audio.playPageTurn('forward');
     audio.startMusic();
 
-    envelopeStage.classList.add('is-unboxing');
+    curtainStage.classList.add('is-parting');
     setTimeout(() => {
-      envelopeStage.classList.add('is-opened');
-      envelopeStage.setAttribute('aria-hidden', 'true');
+      curtainStage.classList.add('is-opened');
+      curtainStage.setAttribute('aria-hidden', 'true');
       if (topBar) topBar.classList.add('is-visible');
-    }, 520);
+    }, 650);
   };
 
-  if (openBtn) openBtn.addEventListener('click', openEnvelope);
-  if (waxSealBtn) waxSealBtn.addEventListener('click', openEnvelope);
+  if (openBtn) openBtn.addEventListener('click', partCurtains);
+  if (medallionBtn) medallionBtn.addEventListener('click', partCurtains);
 
   if (blessingBtn) {
     blessingBtn.addEventListener('click', () => {
@@ -344,7 +345,7 @@ document.addEventListener('DOMContentLoaded', () => {
   personalizeGuestGreeting();
   initCountdown();
   initCalendarLinks();
-  initAmbientPetals();
+  initAtmosphere();
   initBookController(audio);
-  initEnvelopeAndBlessings(audio);
+  initCurtainAndBlessings(audio);
 });

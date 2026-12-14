@@ -1,16 +1,12 @@
-/* Design Tokens — Reception ("Champagne Heritage Editorial")
-   Structured for Phase 2 theming (data-theme="reception" | "biye") */
+/* Modern Crimson-Gold Storybook Edition — Champagne Ivory & Sindoor Red Palette */
 
 :root,
 [data-theme="reception"] {
-  /* Palette derived directly from physical Reception card */
-  --bg-page: #f4e6cc;
-  --bg-envelope: #f7e2b8;
-  --bg-envelope-shade: #ebd09b;
+  --bg-crimson: #6c0d15;
+  --bg-crimson-deep: #43060b;
+  --bg-page: #5b0a11;
   --bg-card: #fdf7ea;
-  --bg-card-warm: #f9ebd0;
-  --bg-wood-plaque: #d9ac73;
-  --bg-wood-deep: #b8844c;
+  --bg-card-warm: #f8ebd0;
 
   --sindoor: #a61c24;
   --sindoor-deep: #7f1219;
@@ -18,7 +14,7 @@
   --olive-soft: rgba(111, 128, 51, 0.14);
 
   --gold: #c99e3f;
-  --gold-bright: #ebd07c;
+  --gold-bright: #f2d57e;
   --gold-dark: #8c661c;
 
   --ink-primary: #2a1814;
@@ -26,22 +22,16 @@
   --ink-muted: #7b5d50;
   --ink-on-dark: #fdf7ea;
 
-  /* Typography */
   --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
   --font-serif-en: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans-en: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-bn: 'Noto Serif Bengali', 'Bangla MN', 'Kohinoor Bangla', serif;
 
-  /* Radii & Shadows */
-  --radius-card: 20px;
+  --radius-card: 22px;
   --radius-pill: 999px;
   --shadow-card:
-    0 22px 50px -14px rgba(58, 30, 18, 0.22),
-    0 4px 14px rgba(58, 30, 18, 0.08);
-  --shadow-envelope:
-    0 28px 65px -16px rgba(58, 30, 18, 0.32),
-    0 6px 20px rgba(140, 102, 28, 0.14);
+    0 28px 60px -12px rgba(24, 3, 6, 0.55),
+    0 6px 20px rgba(201, 158, 63, 0.18);
 
-  /* Motion */
   --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
 }

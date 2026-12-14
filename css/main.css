@@ -1,4 +1,4 @@
-/* Iteration 2: Champagne Ivory & Sindoor Red — Gachkouto Cover + Parchment Scroll + 5-Page Book */
+/* Modern Crimson-Gold Storybook Edition — High-Contrast Champagne Ivory & Sindoor Red */
 
 *,
 *::before,
@@ -13,11 +13,11 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  background-color: var(--bg-page);
+  background-color: var(--bg-crimson-deep);
   background-image:
-    radial-gradient(circle at 18% 12%, rgba(235, 208, 124, 0.42), transparent 45%),
-    radial-gradient(circle at 82% 85%, rgba(166, 28, 36, 0.1), transparent 48%),
-    linear-gradient(165deg, #f8edd9 0%, #efdab8 100%);
+    radial-gradient(circle at 50% 18%, rgba(166, 28, 36, 0.72), transparent 58%),
+    radial-gradient(circle at 15% 85%, rgba(201, 158, 63, 0.16), transparent 45%),
+    linear-gradient(170deg, #750e17 0%, #4b070d 55%, #370408 100%);
   color: var(--ink-primary);
   font-family: var(--font-serif-en);
   line-height: 1.55;
@@ -36,12 +36,12 @@ body {
   border: 0;
 }
 
-/* ---------- Ambient Drifting Petals Layer ---------- */
+/* ---------- Ambient Golden Jonaki Sparkles & Petals (GPU-Only) ---------- */
 
 .petal-layer {
   position: fixed;
   inset: 0;
-  z-index: 5;
+  z-index: 4;
   pointer-events: none;
   overflow: hidden;
 }
@@ -53,9 +53,24 @@ body {
   will-change: transform, opacity;
 }
 
+.jonaki-spark {
+  position: absolute;
+  bottom: -16px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff5c8 0%, #ebd07c 55%, transparent 100%);
+  box-shadow: 0 0 10px rgba(242, 213, 126, 0.8);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .ambient-petal {
-    animation: petalDrift var(--dur, 13s) linear var(--delay, 0s) infinite;
+    animation: petalDrift var(--dur, 14s) linear var(--delay, 0s) infinite;
+  }
+  .jonaki-spark {
+    animation: sparkRise var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
   }
 }
 
@@ -66,20 +81,17 @@ body {
 }
 
 @keyframes petalDrift {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, -30px, 0) rotate(0deg);
-  }
-  12% {
-    opacity: 0.56;
-  }
-  85% {
-    opacity: 0.46;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(var(--drift-x, 45px), 105dvh, 0) rotate(290deg);
-  }
+  0% { opacity: 0; transform: translate3d(0, -30px, 0) rotate(0deg); }
+  14% { opacity: 0.58; }
+  85% { opacity: 0.48; }
+  100% { opacity: 0; transform: translate3d(var(--drift-x, 45px), 105dvh, 0) rotate(290deg); }
+}
+
+@keyframes sparkRise {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.7); }
+  25% { opacity: 0.85; }
+  80% { opacity: 0.55; }
+  100% { opacity: 0; transform: translate3d(var(--drift-x, 22px), -102dvh, 0) scale(1.2); }
 }
 
 .blessing-petal {
@@ -98,20 +110,12 @@ body {
 }
 
 @keyframes blessingBurst {
-  0% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(0.5) rotate(0deg);
-  }
-  70% {
-    opacity: 0.95;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(var(--bx, 0px), var(--by, -220px), 0) scale(1.15) rotate(var(--brot, 260deg));
-  }
+  0% { opacity: 1; transform: translate3d(0, 0, 0) scale(0.5) rotate(0deg); }
+  70% { opacity: 0.95; }
+  100% { opacity: 0; transform: translate3d(var(--bx, 0px), var(--by, -220px), 0) scale(1.15) rotate(var(--brot, 260deg)); }
 }
 
-/* ---------- Floating Top Navigation & Music Toggle ---------- */
+/* ---------- Modern Frosted Crimson-Gold Top Bar ---------- */
 
 .top-bar {
   position: fixed;
@@ -143,11 +147,11 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  border: 1px solid rgba(201, 158, 63, 0.55);
-  background: rgba(253, 247, 234, 0.94);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: var(--ink-primary);
+  border: 1px solid rgba(242, 213, 126, 0.5);
+  background: rgba(58, 7, 12, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--gold-bright);
   border-radius: var(--radius-pill);
   padding: 0.38rem 0.7rem;
   font-family: var(--font-sans-en);
@@ -155,13 +159,13 @@ body {
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(58, 30, 18, 0.12);
+  box-shadow: 0 8px 20px rgba(18, 2, 4, 0.35);
   transition: transform 0.2s var(--ease-silk), background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .pill-btn:hover {
-  background: #fffaf0;
-  border-color: var(--sindoor);
+  background: rgba(88, 12, 18, 0.92);
+  border-color: var(--gold-bright);
 }
 
 .pill-btn:focus-visible,
@@ -169,9 +173,9 @@ body {
 .action-btn:focus-visible,
 .page-nav-dot:focus-visible,
 .book-arrow-btn:focus-visible,
-.wax-seal-btn:focus-visible,
+.medallion-trigger:focus-visible,
 .contact-chip:focus-visible {
-  outline: 2px solid var(--sindoor);
+  outline: 2px solid var(--gold-bright);
   outline-offset: 2px;
 }
 
@@ -187,7 +191,7 @@ body {
   width: 2.2px;
   height: 4px;
   border-radius: 2px;
-  background: var(--sindoor);
+  background: var(--gold-bright);
   transition: height 0.2s ease;
 }
 
@@ -210,19 +214,19 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.14rem;
-  background: rgba(253, 247, 234, 0.94);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(201, 158, 63, 0.45);
+  background: rgba(58, 7, 12, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(242, 213, 126, 0.45);
   border-radius: var(--radius-pill);
   padding: 0.24rem 0.34rem;
-  box-shadow: 0 6px 18px rgba(58, 30, 18, 0.12);
+  box-shadow: 0 8px 20px rgba(18, 2, 4, 0.35);
 }
 
 .page-nav-dot {
   border: 0;
   background: transparent;
-  color: var(--ink-muted);
+  color: rgba(253, 247, 234, 0.78);
   font-family: var(--font-sans-en);
   font-size: 0.68rem;
   font-weight: 600;
@@ -234,8 +238,8 @@ body {
 }
 
 .page-nav-dot[aria-current="page"] {
-  background: var(--sindoor);
-  color: var(--ink-on-dark);
+  background: linear-gradient(135deg, #f2d57e 0%, #c99e3f 100%);
+  color: #3d060b;
 }
 
 @media (max-width: 410px) {
@@ -249,254 +253,267 @@ body {
   }
 }
 
-/* ---------- Stage 1: Gachkouto Ceremonial Cover ---------- */
+/* ---------- Stage 1: 3D Crimson Curtain & Gachkouto Medallion Reveal ---------- */
 
-.envelope-stage {
+.curtain-stage {
   position: fixed;
   inset: 0;
   z-index: 50;
   display: grid;
   place-items: center;
   padding: 1rem;
-  perspective: 1400px;
-  background:
-    radial-gradient(circle at 50% 35%, rgba(253, 247, 234, 0.96), rgba(238, 214, 170, 0.98));
-  transition: opacity 0.65s var(--ease-silk) 0.45s, visibility 0.65s 0.45s;
+  perspective: 1600px;
+  overflow: hidden;
+  transition: opacity 0.45s ease 0.6s, visibility 0.45s 0.6s;
 }
 
-.envelope-stage.is-opened {
+.curtain-stage.is-opened {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 
-.envelope-3d-wrap {
-  position: relative;
-  width: min(100%, 405px);
-  transform-style: preserve-3d;
-}
-
-.envelope-card {
-  position: relative;
-  padding: 6.7rem 1.25rem 1.35rem;
-  border-radius: 18px;
+/* Left & Right 3D Silk Curtains */
+.curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 51%;
   background:
-    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.5), transparent 55%),
-    linear-gradient(155deg, #fbe9c4 0%, #f4d69c 55%, #ebc684 100%);
-  border: 2px solid rgba(166, 28, 36, 0.55);
-  box-shadow: var(--shadow-envelope);
-  text-align: center;
-  overflow: hidden;
-  transform-style: preserve-3d;
-  transition: transform 0.75s var(--ease-silk) 0.22s;
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 220, 150, 0.04) 0px,
+      rgba(255, 220, 150, 0.04) 14px,
+      rgba(25, 2, 5, 0.22) 28px,
+      rgba(140, 18, 28, 0.1) 42px
+    ),
+    linear-gradient(180deg, #86141d 0%, #600b12 52%, #3d050a 100%);
+  box-shadow: inset 0 0 60px rgba(24, 2, 5, 0.65);
+  transition: transform 0.85s var(--ease-silk);
 }
 
-.envelope-stage.is-unboxing .envelope-card {
-  transform: translateY(28px) scale(0.97);
+.curtain-panel--left {
+  left: 0;
+  transform-origin: left center;
+  border-right: 2px solid rgba(242, 213, 126, 0.55);
 }
 
-/* Banana leaf corner accents on cover */
+.curtain-panel--right {
+  right: 0;
+  transform-origin: right center;
+  border-left: 2px solid rgba(242, 213, 126, 0.55);
+}
+
+.curtain-stage.is-parting .curtain-panel--left {
+  transform: translateX(-104%) rotateY(14deg);
+}
+
+.curtain-stage.is-parting .curtain-panel--right {
+  transform: translateX(104%) rotateY(-14deg);
+}
+
+/* Top String Lights & Garlands on Curtain */
+.curtain-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.curtain-stage.is-parting .curtain-lights {
+  opacity: 0;
+}
+
 .kola-corner {
   position: absolute;
   bottom: -6px;
-  width: 78px;
-  height: 78px;
-  opacity: 0.85;
+  width: 90px;
+  height: 90px;
+  z-index: 3;
+  opacity: 0.9;
   pointer-events: none;
+  transition: transform 0.7s var(--ease-silk), opacity 0.5s ease;
 }
 
 .kola-corner.left { left: -6px; }
 .kola-corner.right { right: -6px; transform: scaleX(-1); }
 
-/* 3D Triangular Flap */
-.envelope-flap {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 86px;
-  z-index: 6;
-  transform-origin: top center;
-  transform-style: preserve-3d;
-  pointer-events: none;
-  transition: transform 0.65s var(--ease-silk);
+.curtain-stage.is-parting .kola-corner.left {
+  transform: translateX(-60px);
+  opacity: 0;
 }
-
-.envelope-flap-face {
-  position: absolute;
-  inset: 0;
-  border-top-left-radius: 17px;
-  border-top-right-radius: 17px;
-  background: linear-gradient(180deg, #a61c24 0%, #86141b 100%);
-  clip-path: polygon(0 0, 100% 0, 50% 94%);
-  box-shadow: 0 8px 18px rgba(84, 24, 18, 0.24);
-  backface-visibility: hidden;
-}
-
-.envelope-flap-border {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.envelope-stage.is-unboxing .envelope-flap {
-  transform: rotateX(172deg);
-  z-index: 1;
-}
-
-/* Gathchora / Wax Seal on Flap Tip */
-.wax-seal-btn {
-  position: absolute;
-  top: 54px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 8;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 2px solid #f4d77b;
-  background:
-    radial-gradient(circle at 32% 28%, #d43741 0%, #9b161f 62%, #6d0d13 100%);
-  color: #fbe6a2;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  box-shadow:
-    0 8px 20px rgba(96, 14, 20, 0.38),
-    inset 0 2px 4px rgba(255, 224, 165, 0.45);
-  transition: transform 0.4s var(--ease-silk), opacity 0.35s ease;
-}
-
-.wax-seal-btn:hover {
-  transform: translateX(-50%) scale(1.06);
-}
-
-.envelope-stage.is-unboxing .wax-seal-btn {
-  transform: translateX(-50%) scale(1.25);
+.curtain-stage.is-parting .kola-corner.right {
+  transform: translateX(60px) scaleX(-1);
   opacity: 0;
 }
 
-.envelope-blessing {
-  margin: 0.45rem 0 0.25rem;
-  font-family: var(--font-bn);
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--sindoor-deep);
-}
-
-.envelope-kicker {
-  margin: 0.15rem 0 0.08rem;
-  font-family: var(--font-sans-en);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--olive);
-}
-
-.envelope-guest {
-  margin: 0 0 0.75rem;
-  font-family: var(--font-serif-en);
-  font-size: 1.08rem;
-  font-style: italic;
-  color: var(--ink-secondary);
-}
-
-.envelope-guest strong {
-  font-style: normal;
-  color: var(--sindoor);
-  font-size: 1.15rem;
-}
-
-/* Gachkouto Centerpiece Window */
-.window-cutout {
+/* Central Gachkouto & Alpona Medallion Card */
+.curtain-center {
   position: relative;
-  margin: 0 auto 0.95rem;
-  width: min(100%, 268px);
-  padding: 10px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #e5bf69 0%, #f7e49e 45%, #c59134 100%);
+  z-index: 5;
+  width: min(100%, 390px);
+  text-align: center;
+  transition: transform 0.6s var(--ease-silk), opacity 0.48s ease;
+}
+
+.curtain-stage.is-parting .curtain-center {
+  transform: scale(1.08);
+  opacity: 0;
+}
+
+.medallion-halo {
+  position: relative;
+  margin: 0 auto 0.9rem;
+  width: min(86vw, 315px);
+  padding: 1.55rem 1.25rem 1.35rem;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 50% 25%, #fffdf7 0%, #f9ebd0 78%, #efd6a1 100%);
+  border: 2.5px solid var(--gold-bright);
   box-shadow:
-    inset 0 2px 6px rgba(84, 52, 16, 0.35),
-    0 4px 12px rgba(140, 102, 28, 0.22);
+    0 0 0 8px rgba(242, 213, 126, 0.16),
+    0 0 42px rgba(242, 213, 126, 0.28),
+    0 24px 50px rgba(20, 2, 4, 0.65);
 }
 
-.window-cutout-inner {
-  position: relative;
-  padding: 0.85rem 0.75rem;
-  border-radius: 8px;
-  background: linear-gradient(180deg, #fdf7ea 0%, #f8ebd0 100%);
-  box-shadow: inset 0 4px 12px rgba(72, 39, 18, 0.16);
-  border: 1px solid rgba(166, 28, 36, 0.28);
-  transition: transform 0.65s var(--ease-silk) 0.18s;
+.medallion-ring-svg {
+  position: absolute;
+  inset: -14px;
+  width: calc(100% + 28px);
+  height: calc(100% + 28px);
+  color: rgba(242, 213, 126, 0.55);
+  pointer-events: none;
 }
 
-.envelope-stage.is-unboxing .window-cutout-inner {
-  transform: translateY(-30px) scale(1.04);
+@media (prefers-reduced-motion: no-preference) {
+  .medallion-ring-svg {
+    animation: slowSpin 38s linear infinite;
+  }
 }
 
-.gachkouto-emblem {
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.medallion-trigger {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
   display: grid;
   place-items: center;
-  margin: 0 auto 0.35rem;
+  margin: 0 auto 0.25rem;
+}
+
+.curtain-blessing {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-bn);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--sindoor);
 }
 
 .window-names {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.18rem;
+  font-size: 1.24rem;
   font-weight: 700;
   color: var(--sindoor-deep);
 }
 
 .window-names-bn {
-  margin: 0.15rem 0 0;
+  margin: 0.12rem 0 0;
   font-family: var(--font-bn);
-  font-size: 0.92rem;
+  font-size: 0.96rem;
   font-weight: 600;
   color: var(--ink-secondary);
 }
 
-.envelope-meta {
-  margin: 0 0 0.9rem;
+.curtain-gathchora {
+  margin: 0.35rem auto 0;
+  display: block;
+}
+
+.curtain-address-pill {
+  margin: 0 auto 0.85rem;
+  padding: 0.55rem 1rem;
+  max-width: 340px;
+  border-radius: 16px;
+  background: rgba(58, 7, 12, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(242, 213, 126, 0.45);
+}
+
+.envelope-kicker {
+  margin: 0 0 0.08rem;
   font-family: var(--font-sans-en);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--ink-secondary);
+  color: var(--gold-bright);
+}
+
+.envelope-guest {
+  margin: 0;
+  font-family: var(--font-serif-en);
+  font-size: 1.08rem;
+  font-style: italic;
+  color: #fdf7ea;
+}
+
+.envelope-guest strong {
+  font-style: normal;
+  color: var(--gold-bright);
+  font-size: 1.16rem;
+}
+
+.curtain-meta {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-sans-en);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(253, 247, 234, 0.88);
 }
 
 .primary-btn {
-  position: relative;
-  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  width: 100%;
-  border: 1px solid var(--gold-dark);
+  width: min(100%, 330px);
+  border: 1.5px solid #fff3c4;
   border-radius: var(--radius-pill);
-  padding: 0.8rem 1.3rem;
-  background: linear-gradient(135deg, var(--sindoor) 0%, #86141b 100%);
-  color: var(--ink-on-dark);
+  padding: 0.85rem 1.4rem;
+  background: linear-gradient(135deg, #f4d77b 0%, #d4a13e 100%);
+  color: #4b070d;
   font-family: var(--font-sans-en);
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 700;
   cursor: pointer;
   box-shadow:
-    0 10px 24px rgba(127, 18, 25, 0.28),
-    inset 0 1px 0 rgba(255, 232, 185, 0.35);
-  transition: transform 0.22s var(--ease-silk);
+    0 12px 28px rgba(18, 2, 4, 0.45),
+    0 0 22px rgba(244, 215, 123, 0.32);
+  transition: transform 0.22s var(--ease-silk), box-shadow 0.22s ease;
 }
 
 .primary-btn:hover {
   transform: translateY(-2px);
+  box-shadow:
+    0 16px 32px rgba(18, 2, 4, 0.5),
+    0 0 28px rgba(244, 215, 123, 0.48);
 }
 
-/* ---------- Stage 2: 5-Page 3D Book Format ---------- */
+/* ---------- Stage 2: 5-Page 3D Storybook Over Deep Crimson Canvas ---------- */
 
 .book-shell {
   position: relative;
@@ -542,7 +559,19 @@ body {
   z-index: 2;
 }
 
+/* Staggered kinetic entrance inside active card */
 @media (prefers-reduced-motion: no-preference) {
+  .book-page.is-active .stagger-1,
+  .book-page.is-active .stagger-2,
+  .book-page.is-active .stagger-3,
+  .book-page.is-active .stagger-4 {
+    animation: itemReveal 0.55s var(--ease-silk) both;
+  }
+  .book-page.is-active .stagger-1 { animation-delay: 0.06s; }
+  .book-page.is-active .stagger-2 { animation-delay: 0.16s; }
+  .book-page.is-active .stagger-3 { animation-delay: 0.26s; }
+  .book-page.is-active .stagger-4 { animation-delay: 0.36s; }
+
   .book-page.turn-forward-out {
     transform-origin: left center;
     animation: pageTurnForwardOut 0.56s var(--ease-silk) forwards;
@@ -559,6 +588,11 @@ body {
     transform-origin: left center;
     animation: pageTurnBackIn 0.56s var(--ease-silk) forwards;
   }
+}
+
+@keyframes itemReveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes pageTurnForwardOut {
@@ -581,43 +615,34 @@ body {
   100% { opacity: 1; transform: rotateY(0deg) translateX(0); filter: brightness(1); }
 }
 
-/* ---------- Heritage Card Frame & Watermarks ---------- */
+/* ---------- Luminous Champagne Ivory Card Frame ---------- */
 
 .heritage-card {
   position: relative;
   border-radius: var(--radius-card);
-  padding: 10px;
+  padding: 7px;
   background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(244, 215, 123, 0.22) 0px,
-      rgba(244, 215, 123, 0.22) 4px,
-      transparent 4px,
-      transparent 10px
-    ),
-    linear-gradient(180deg, #a61c24 0%, #86141b 100%);
+    linear-gradient(135deg, #f4d77b 0%, #c99e3f 48%, #f4d77b 100%);
   box-shadow: var(--shadow-card);
   overflow: hidden;
 }
 
 .heritage-card-inner {
   position: relative;
-  border-radius: 13px;
+  border-radius: 16px;
   background:
-    radial-gradient(circle at 50% 0%, rgba(235, 208, 124, 0.24), transparent 58%),
-    linear-gradient(180deg, #fdf8ec 0%, #f8ebd0 100%);
-  border: 2px solid var(--gold);
-  box-shadow:
-    inset 0 0 0 4px var(--bg-card),
-    inset 0 0 0 5.5px rgba(111, 128, 51, 0.45);
-  padding: 1.55rem 1.15rem 1.35rem;
+    radial-gradient(circle at 50% 0%, rgba(235, 208, 124, 0.28), transparent 60%),
+    linear-gradient(180deg, #fffdf8 0%, #fbf0da 100%);
+  border: 2px solid var(--sindoor);
+  box-shadow: inset 0 0 0 4px #fffdf8, inset 0 0 0 5.5px rgba(111, 128, 51, 0.42);
+  padding: 1.5rem 1.15rem 1.35rem;
   text-align: center;
   overflow: hidden;
 }
 
 @media (min-width: 520px) {
   .heritage-card-inner {
-    padding: 1.9rem 1.9rem 1.55rem;
+    padding: 1.85rem 1.85rem 1.55rem;
   }
 }
 
@@ -645,7 +670,7 @@ body {
 
 .toran-wrap {
   width: min(100%, 360px);
-  margin: -0.65rem auto 0.25rem;
+  margin: -0.6rem auto 0.2rem;
   transform-origin: top center;
   pointer-events: none;
 }
@@ -663,8 +688,8 @@ body {
 
 .corner-lotus {
   position: absolute;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   color: rgba(166, 28, 36, 0.28);
   pointer-events: none;
 }
@@ -678,19 +703,19 @@ body {
 
 .scroll-shell {
   position: relative;
-  margin: 0.25rem auto 0;
+  margin: 0.2rem auto 0;
   max-width: 410px;
 }
 
 .scroll-roller {
   position: relative;
   z-index: 3;
-  height: 16px;
+  height: 15px;
   margin: 0 -4px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #9a652d 0%, #e7be79 42%, #8c551f 100%);
+  background: linear-gradient(180deg, #9a652d 0%, #f0ca86 42%, #8c551f 100%);
   border: 1px solid #6b3f16;
-  box-shadow: 0 3px 8px rgba(68, 36, 14, 0.25);
+  box-shadow: 0 3px 8px rgba(68, 36, 14, 0.24);
 }
 
 .scroll-roller::before,
@@ -699,10 +724,10 @@ body {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 14px;
-  height: 22px;
+  width: 13px;
+  height: 21px;
   border-radius: 5px;
-  background: linear-gradient(180deg, #e7be79 0%, #8c551f 100%);
+  background: linear-gradient(180deg, #f0ca86 0%, #8c551f 100%);
   border: 1px solid #5c3410;
 }
 
@@ -710,9 +735,9 @@ body {
 .scroll-roller::after { right: -6px; }
 
 .scroll-body {
-  padding: 0.9rem 0.95rem 0.85rem;
+  padding: 0.85rem 0.9rem 0.8rem;
   background:
-    radial-gradient(circle at 50% 30%, rgba(255, 252, 244, 0.7), rgba(248, 232, 198, 0.95));
+    radial-gradient(circle at 50% 30%, rgba(255, 253, 248, 0.78), rgba(248, 232, 198, 0.95));
   border-left: 1.5px solid rgba(201, 158, 63, 0.65);
   border-right: 1.5px solid rgba(201, 158, 63, 0.65);
   box-shadow: inset 0 6px 14px rgba(136, 92, 42, 0.14), inset 0 -6px 14px rgba(136, 92, 42, 0.14);
@@ -735,7 +760,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.15rem;
 }
 
 .scroll-bn-name {
@@ -746,9 +771,9 @@ body {
 }
 
 .scroll-verse {
-  margin: 0.15rem auto 0.55rem;
+  margin: 0.15rem auto 0.5rem;
   font-family: var(--font-bn);
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   line-height: 1.55;
   color: var(--ink-secondary);
 }
@@ -756,14 +781,14 @@ body {
 .couple-portrait-wrap {
   position: relative;
   margin: 0 auto 0.45rem;
-  width: min(100%, 215px);
+  width: min(100%, 210px);
 }
 
 .couple-portrait-img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 240px;
+  max-height: 235px;
   object-fit: contain;
   margin: 0 auto;
   mix-blend-mode: multiply;
@@ -791,7 +816,7 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.38rem;
-  margin: 0.65rem 0 0.55rem;
+  margin: 0.6rem 0 0.5rem;
 }
 
 .event-chip {
@@ -814,10 +839,10 @@ body {
 }
 
 .personal-note-box {
-  margin: 0.55rem auto 0;
-  padding: 0.62rem 0.8rem;
+  margin: 0.5rem auto 0;
+  padding: 0.6rem 0.8rem;
   border-radius: 10px;
-  background: rgba(255, 250, 240, 0.85);
+  background: rgba(255, 250, 240, 0.88);
   border: 1px dashed rgba(201, 158, 63, 0.7);
 }
 
@@ -834,7 +859,7 @@ body {
 }
 
 .personal-note-ps {
-  margin: 0.3rem 0 0;
+  margin: 0.28rem 0 0;
   font-family: var(--font-serif-en);
   font-style: italic;
   font-size: 0.86rem;
@@ -848,7 +873,7 @@ body {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.65rem;
-  margin: 0.45rem 0 0.9rem;
+  margin: 0.45rem 0 0.85rem;
 }
 
 @media (min-width: 440px) {
@@ -859,28 +884,28 @@ body {
 
 .family-card {
   position: relative;
-  padding: 0.8rem 0.75rem;
+  padding: 0.78rem 0.72rem;
   border-radius: 14px;
-  background: rgba(255, 250, 240, 0.92);
-  border: 1.5px solid rgba(201, 158, 63, 0.62);
-  box-shadow: 0 4px 12px rgba(92, 48, 22, 0.07);
+  background: rgba(255, 252, 246, 0.92);
+  border: 1.5px solid rgba(201, 158, 63, 0.65);
+  box-shadow: 0 6px 14px rgba(92, 48, 22, 0.08);
 }
 
 .family-card--bride {
-  border-color: rgba(166, 28, 36, 0.4);
+  border-color: rgba(166, 28, 36, 0.42);
 }
 
 .family-crest-icon {
-  width: 42px;
-  height: 42px;
-  margin: 0 auto 0.25rem;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 0.22rem;
   display: block;
 }
 
 .family-heading-bn {
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.3rem;
   font-family: var(--font-bn);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 700;
   color: var(--sindoor);
 }
@@ -888,27 +913,36 @@ body {
 .family-lines-bn {
   margin: 0;
   font-family: var(--font-bn);
-  font-size: 0.82rem;
-  line-height: 1.6;
+  font-size: 0.81rem;
+  line-height: 1.58;
   color: var(--ink-secondary);
 }
 
 .family-lines-bn strong {
   color: var(--ink-primary);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
-/* Alta Footsteps Trail (Bhattacharya Bari -> Bhowmick Bari) */
+.family-lines-en {
+  margin: 0.38rem 0 0;
+  padding-top: 0.32rem;
+  border-top: 1px dashed rgba(201, 158, 63, 0.45);
+  font-family: var(--font-sans-en);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
 .alta-journey {
   position: relative;
-  padding: 0.85rem 0.75rem;
+  padding: 0.82rem 0.72rem;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(253, 247, 234, 0.95), rgba(246, 225, 181, 0.75));
-  border: 1px solid rgba(166, 28, 36, 0.28);
+  background: linear-gradient(135deg, rgba(253, 247, 234, 0.96), rgba(246, 225, 181, 0.78));
+  border: 1px solid rgba(166, 28, 36, 0.3);
 }
 
 .alta-caption {
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.52rem;
   font-family: var(--font-bn);
   font-size: 0.84rem;
   font-weight: 600;
@@ -924,12 +958,12 @@ body {
 
 .bari-badge {
   flex: none;
-  padding: 0.45rem 0.6rem;
+  padding: 0.44rem 0.58rem;
   border-radius: 12px;
   background: #fffaf0;
   border: 1.5px solid var(--sindoor);
   font-family: var(--font-bn);
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   font-weight: 700;
   color: var(--sindoor-deep);
   line-height: 1.25;
@@ -964,24 +998,19 @@ body {
   opacity: 0.9;
 }
 
-.alta-foot:nth-child(even) {
-  transform: translateY(5px) rotate(82deg);
-}
-
-.alta-foot:nth-child(odd) {
-  transform: translateY(-5px) rotate(74deg);
-}
+.alta-foot:nth-child(even) { transform: translateY(5px) rotate(82deg); }
+.alta-foot:nth-child(odd) { transform: translateY(-5px) rotate(74deg); }
 
 @media (prefers-reduced-motion: no-preference) {
   .book-page.is-active .alta-foot {
     opacity: 0;
     animation: footStepIn 0.45s var(--ease-silk) forwards;
   }
-  .book-page.is-active .alta-foot:nth-child(1) { animation-delay: 0.15s; }
-  .book-page.is-active .alta-foot:nth-child(2) { animation-delay: 0.35s; }
-  .book-page.is-active .alta-foot:nth-child(3) { animation-delay: 0.55s; }
-  .book-page.is-active .alta-foot:nth-child(4) { animation-delay: 0.75s; }
-  .book-page.is-active .alta-foot:nth-child(5) { animation-delay: 0.95s; }
+  .book-page.is-active .alta-foot:nth-child(1) { animation-delay: 0.18s; }
+  .book-page.is-active .alta-foot:nth-child(2) { animation-delay: 0.36s; }
+  .book-page.is-active .alta-foot:nth-child(3) { animation-delay: 0.54s; }
+  .book-page.is-active .alta-foot:nth-child(4) { animation-delay: 0.72s; }
+  .book-page.is-active .alta-foot:nth-child(5) { animation-delay: 0.9s; }
 }
 
 @keyframes footStepIn {
@@ -996,7 +1025,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.6rem;
 }
 
 .leaf-badge {
@@ -1023,7 +1052,7 @@ body {
 .divider-alpona {
   width: 140px;
   height: 18px;
-  margin: 0.6rem auto;
+  margin: 0.58rem auto;
   display: block;
   color: var(--gold-dark);
 }
@@ -1053,7 +1082,7 @@ body {
   line-height: 1.78;
 }
 
-.bn-copy p { margin: 0.38rem 0; }
+.bn-copy p { margin: 0.36rem 0; }
 
 .bn-date-highlight {
   display: inline-block;
@@ -1102,7 +1131,7 @@ body {
   line-height: 1.55;
 }
 
-.en-copy p { margin: 0.35rem 0; }
+.en-copy p { margin: 0.34rem 0; }
 
 .en-smallcaps {
   font-family: var(--font-display);
@@ -1113,7 +1142,7 @@ body {
 }
 
 .en-heading {
-  margin: 0.3rem 0 0.45rem;
+  margin: 0.28rem 0 0.45rem;
   font-family: var(--font-display);
   font-size: clamp(1.25rem, 3.8vw, 1.55rem);
   font-weight: 700;
@@ -1122,7 +1151,7 @@ body {
 }
 
 .en-couple-names {
-  margin: 0.45rem 0;
+  margin: 0.42rem 0;
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 4.5vw, 1.95rem);
   font-weight: 700;
@@ -1171,13 +1200,32 @@ body {
   margin-top: 0.16rem;
 }
 
-/* ---------- Page 5: Venue, Countdown, Save The Date & Blessings ---------- */
+.en-hosts-warm {
+  margin: 0.85rem auto 0;
+  padding-top: 0.68rem;
+  border-top: 1px dashed rgba(166, 28, 36, 0.28);
+  font-family: var(--font-sans-en);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.en-hosts-warm strong {
+  display: block;
+  color: var(--sindoor-deep);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.16rem;
+}
+
+/* ---------- Page 5: Bento Celebration Hub ---------- */
 
 .countdown-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 0.5rem;
-  margin: 0.65rem 0 0.9rem;
+  margin: 0.6rem 0 0.85rem;
 }
 
 .countdown-cell {
@@ -1212,7 +1260,7 @@ body {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.5rem;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.85rem;
 }
 
 @media (min-width: 440px) {
@@ -1247,9 +1295,9 @@ body {
 
 .route-card {
   text-align: center;
-  padding: 0.88rem;
+  padding: 0.86rem;
   border-radius: 14px;
-  background: rgba(255, 250, 240, 0.92);
+  background: rgba(255, 250, 240, 0.94);
   border: 1px solid rgba(201, 158, 63, 0.55);
   margin-bottom: 0.85rem;
 }
@@ -1263,7 +1311,7 @@ body {
 }
 
 .route-addr-bn {
-  margin: 0.12rem 0 0.48rem;
+  margin: 0.12rem 0 0.45rem;
   font-family: var(--font-bn);
   font-size: 0.84rem;
   color: var(--ink-secondary);
@@ -1277,7 +1325,7 @@ body {
 }
 
 .route-addr-en {
-  margin: 0.08rem 0 0.68rem;
+  margin: 0.08rem 0 0.65rem;
   font-family: var(--font-sans-en);
   font-size: 0.76rem;
   color: var(--ink-muted);
@@ -1380,7 +1428,7 @@ body {
 }
 
 .anjali-quote {
-  margin: 0.25rem 0 0.55rem;
+  margin: 0.22rem 0 0.52rem;
   font-family: var(--font-serif-en);
   font-style: italic;
   font-size: 0.94rem;
@@ -1402,7 +1450,7 @@ body {
 }
 
 .blessing-toast {
-  margin: 0.5rem 0 0;
+  margin: 0.48rem 0 0;
   min-height: 1.15em;
   font-family: var(--font-bn);
   font-size: 0.9rem;
@@ -1418,7 +1466,7 @@ body {
   transform: translateY(0);
 }
 
-/* ---------- Book Page-Turn Footer Controls ---------- */
+/* ---------- Book Page-Turn Controls (Over Deep Crimson Canvas) ---------- */
 
 .book-controls {
   width: min(100%, 540px);
@@ -1433,22 +1481,22 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  border: 1px solid rgba(166, 28, 36, 0.35);
-  background: rgba(253, 247, 234, 0.95);
-  color: var(--sindoor-deep);
+  border: 1px solid rgba(242, 213, 126, 0.55);
+  background: rgba(58, 7, 12, 0.82);
+  color: var(--gold-bright);
   border-radius: var(--radius-pill);
   padding: 0.54rem 0.95rem;
   font-family: var(--font-sans-en);
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(58, 30, 18, 0.1);
+  box-shadow: 0 8px 18px rgba(18, 2, 4, 0.35);
 }
 
 .book-arrow-btn--next {
-  background: linear-gradient(135deg, var(--sindoor) 0%, #86141b 100%);
-  color: var(--ink-on-dark);
-  border-color: var(--gold-dark);
+  background: linear-gradient(135deg, #f4d77b 0%, #d4a13e 100%);
+  color: #4b070d;
+  border-color: #fff3c4;
 }
 
 .book-arrow-btn:disabled {
@@ -1460,7 +1508,7 @@ body {
   font-family: var(--font-sans-en);
   font-size: 0.74rem;
   font-weight: 600;
-  color: var(--ink-muted);
+  color: rgba(253, 247, 234, 0.82);
 }
 
 .footer-note {
@@ -1468,5 +1516,5 @@ body {
   text-align: center;
   font-family: var(--font-sans-en);
   font-size: 0.72rem;
-  color: var(--ink-muted);
+  color: rgba(253, 247, 234, 0.74);
 }
