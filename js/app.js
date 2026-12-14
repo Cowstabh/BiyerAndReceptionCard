@@ -1,6 +1,6 @@
-import { downloadIcsEvent, getGoogleCalendarUrl } from './calendar.js?v=10';
-import { BengaliWeddingAudio } from './audio.js?v=10';
-import { decodeInviteToken } from './invite-token.js?v=10';
+import { downloadIcsEvent, getGoogleCalendarUrl } from './calendar.js?v=11';
+import { BengaliWeddingAudio } from './audio.js?v=11';
+import { decodeInviteToken } from './invite-token.js?v=11';
 
 // Reception target: Wednesday, 24 February 2027, 7:00 PM IST (+05:30)
 const RECEPTION_TIMESTAMP = new Date('2027-02-24T19:00:00+05:30').getTime();
@@ -361,11 +361,20 @@ function initCurtainAndBlessings(audio) {
   }
 }
 
+function initAlponaCorners() {
+  const template = document.getElementById('icon-lotus-corner');
+  if (!template) return;
+  document.querySelectorAll('.corner-lotus').forEach((svg) => {
+    svg.innerHTML = template.innerHTML;
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const audioBtn = document.getElementById('audio-toggle');
   const audioLabel = document.getElementById('audio-label');
   const audio = new BengaliWeddingAudio(audioBtn, audioLabel);
 
+  initAlponaCorners();
   personalizeGuestGreeting();
   initCountdown();
   initCalendarLinks();
