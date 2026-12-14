@@ -12,8 +12,8 @@ export class BengaliWeddingAudio {
     this.sfxGain = null;
     this.noiseBuffer = null;
 
-    // Lazy-loaded Public Domain (1912 restored) Indian Shahnai & Nakkarahu (Raag Bhairav)
-    this.mp3Path = './assets/audio/ambient-wedding.mp3?v=12';
+    // Lazy-loaded Benarasi Dhun — Ustad Bismillah Khan (Sangeet Natak Akademi, CC BY-NC 4.0)
+    this.mp3Path = './assets/audio/ambient-wedding.mp3?v=13';
 
     if (this.buttonEl) {
       this.buttonEl.hidden = !this.mp3Path;
@@ -162,7 +162,7 @@ export class BengaliWeddingAudio {
     this.updateUi();
 
     let count = 0;
-    const targetVol = 0.38;
+    const targetVol = 0.45;
     const fade = setInterval(() => {
       if (!this.audioEl || !this.isMusicPlaying) {
         clearInterval(fade);
