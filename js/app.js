@@ -1,6 +1,6 @@
-import { downloadIcsEvent, getGoogleCalendarUrl } from './calendar.js?v=9';
-import { BengaliWeddingAudio } from './audio.js?v=9';
-import { decodeInviteToken } from './invite-token.js?v=9';
+import { downloadIcsEvent, getGoogleCalendarUrl } from './calendar.js?v=10';
+import { BengaliWeddingAudio } from './audio.js?v=10';
+import { decodeInviteToken } from './invite-token.js?v=10';
 
 // Reception target: Wednesday, 24 February 2027, 7:00 PM IST (+05:30)
 const RECEPTION_TIMESTAMP = new Date('2027-02-24T19:00:00+05:30').getTime();
@@ -333,6 +333,30 @@ function initCurtainAndBlessings(audio) {
         blessingToast.textContent = 'আপনার আশীর্বাদ ও ভালোবাসার জন্য আন্তরিক ধন্যবাদ! 🙏';
         blessingToast.classList.add('is-shown');
       }
+    });
+  }
+
+  // Interactive sparkle burst when tapping celebratory medallions/motifs
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.sparkle-tap').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        audio.playBlessingChime();
+        const rect = el.getBoundingClientRect();
+        const cx = e.clientX || rect.left + rect.width / 2;
+        const cy = e.clientY || rect.top + rect.height / 2;
+        for (let i = 0; i < 8; i += 1) {
+          const spark = document.createElement('span');
+          spark.className = 'tap-spark';
+          spark.style.left = `${cx}px`;
+          spark.style.top = `${cy}px`;
+          const angle = (Math.PI * 2 * i) / 8;
+          const dist = 28 + Math.random() * 34;
+          spark.style.setProperty('--tx', `${Math.round(Math.cos(angle) * dist)}px`);
+          spark.style.setProperty('--ty', `${Math.round(Math.sin(angle) * dist)}px`);
+          document.body.appendChild(spark);
+          setTimeout(() => spark.remove(), 900);
+        }
+      });
     });
   }
 }

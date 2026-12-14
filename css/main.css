@@ -725,10 +725,24 @@ body {
 
 .corner-lotus {
   position: absolute;
-  width: 36px;
-  height: 36px;
-  color: rgba(166, 28, 36, 0.28);
+  width: 40px;
+  height: 40px;
+  color: rgba(166, 28, 36, 0.34);
   pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .alpona-draw-line {
+    stroke-dasharray: 120;
+    stroke-dashoffset: 120;
+  }
+  .book-page.is-active .alpona-draw-line {
+    animation: alponaDraw 1.4s var(--ease-silk) 0.15s forwards;
+  }
+}
+
+@keyframes alponaDraw {
+  to { stroke-dashoffset: 0; }
 }
 
 .corner-lotus.tl { top: 10px; left: 10px; }
@@ -1133,13 +1147,33 @@ body {
 }
 
 .bn-couple-medallion {
+  position: relative;
+  overflow: hidden;
   margin: 0.45rem auto;
   padding: 0.55rem 1rem;
   max-width: 280px;
   border-radius: 999px;
   background: radial-gradient(circle, rgba(255, 252, 244, 0.95) 0%, rgba(248, 232, 198, 0.65) 100%);
-  border: 1.5px solid rgba(201, 158, 63, 0.7);
+  border: 1.5px solid rgba(201, 158, 63, 0.72);
   box-shadow: 0 4px 14px rgba(166, 28, 36, 0.08);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .book-page.is-active .bn-couple-medallion::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 28%,
+      rgba(255, 245, 200, 0.6) 50%,
+      transparent 72%
+    );
+    transform: translateX(-115%);
+    animation: dateSheen 5.2s ease-in-out 0.8s infinite;
+    pointer-events: none;
+  }
 }
 
 .bn-couple-names {
@@ -1261,6 +1295,47 @@ body {
   margin: 0.4rem auto;
 }
 
+.english-arch-frame {
+  padding: 0.85rem 0.65rem 0.45rem;
+  border-top-left-radius: 170px;
+  border-top-right-radius: 170px;
+  border: 1px solid rgba(201, 158, 63, 0.52);
+  border-bottom: 0;
+  background: linear-gradient(180deg, rgba(255, 252, 244, 0.68) 0%, transparent 100%);
+}
+
+.en-couple-sheen {
+  position: relative;
+  display: inline-block;
+  padding: 0.1rem 0.85rem;
+  cursor: pointer;
+}
+
+.sparkle-tap {
+  cursor: pointer;
+}
+
+.tap-spark {
+  position: fixed;
+  z-index: 70;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7cc 0%, #e5b34b 55%, #a61c24 100%);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tap-spark {
+    animation: tapSparkPop 0.85s var(--ease-silk) forwards;
+  }
+}
+
+@keyframes tapSparkPop {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) scale(0.6); }
+  100% { opacity: 0; transform: translate3d(var(--tx, 0px), var(--ty, -36px), 0) scale(1.3); }
+}
 /* Sacred Shankha & Mangal Ghat Vignette on Page 4 */
 .mangal-vignette {
   display: inline-flex;
