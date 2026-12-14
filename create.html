@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="reception">
+<html lang="en" data-theme="biye">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Host Invite Link Generator — Kaustabh &amp; Sneha</title>
+    <title>Shubho Bibaho Link Generator — Sneha &amp; Kaustabh</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+Bengali:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/tokens.css?v=13" />
+    <link rel="stylesheet" href="./css/tokens.css?v=14" />
 
     <style>
       *,
@@ -247,8 +247,8 @@
   </head>
   <body>
     <main class="panel">
-      <p class="eyebrow">Host Configuration Tool (Private)</p>
-      <h1>Personal Invite Generator</h1>
+      <p class="eyebrow">Shubho Bibaho Host Tool (Private)</p>
+      <h1>Biye Personal Invite Generator</h1>
       <p class="subtitle">
         Create a constant, locked invitation link addressed personally to each guest or family—so
         even when we cannot visit in person, the card feels handed directly to them.
@@ -283,7 +283,7 @@
         class="name-input"
         type="text"
         maxlength="110"
-        placeholder="e.g. Waiting to celebrate together on the 24th!"
+        placeholder="e.g. Waiting to seek your blessings on 22nd Feb!"
         autocomplete="off"
       />
 
@@ -323,9 +323,9 @@
     </main>
 
     <script type="module">
-      import { encodeInviteToken } from './js/invite-token.js?v=13';
+      import { encodeInviteToken } from './js/invite-token.js?v=14';
 
-      const STORAGE_KEY = 'ks_reception_invites_v1';
+      const STORAGE_KEY = 'ks_biye_invites_v1';
       const inputEl = document.getElementById('guest-name-input');
       const noteEl = document.getElementById('guest-note-input');
       const toneBtns = Array.from(document.querySelectorAll('.tone-btn'));
@@ -355,9 +355,9 @@
         const greeting = clean ? `নমস্কার ${clean},` : 'নমস্কার,';
         const text =
           `${greeting}\n\n` +
-          `As we could not visit you in person to hand over the card, Sri Chandan Kumar Bhowmick & Srimati Kabita Bhowmick ` +
-          `warmly invite you to the Wedding Reception (প্রীতিভোজ) of Kaustabh & Sneha ` +
-          `on Wednesday, 24 February 2027 (7:00 PM IST) at R. P. Banquet, Palta.\n\n` +
+          `As we could not visit you in person to hand over the card, Sri Subir Bhattacharya & Srimati Mousumi Bhattacharya ` +
+          `warmly invite you to the Shubho Bibaho (শুভ বিবাহ) of their daughter Sneha with Kaustabh ` +
+          `on Monday, 22 February 2027 (7:00 PM IST) at The Prarthana Banquet, Chiriamore, Barrackpore.\n\n` +
           `Please open your personal invitation here:\n${url}`;
         return `https://wa.me/?text=${encodeURIComponent(text)}`;
       }

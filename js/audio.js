@@ -12,8 +12,8 @@ export class BengaliWeddingAudio {
     this.sfxGain = null;
     this.noiseBuffer = null;
 
-    // Lazy-loaded Benarasi Dhun — Ustad Bismillah Khan (Sangeet Natak Akademi, CC BY-NC 4.0)
-    this.mp3Path = './assets/audio/ambient-wedding.mp3?v=13';
+    // Lazy-loaded Sitar Recital — Pandit Nikhil Banerjee (Shri Kashi Sangeet Samaj, CC BY-NC 4.0)
+    this.mp3Path = './assets/audio/biye-sitar.m4a?v=1';
 
     if (this.buttonEl) {
       this.buttonEl.hidden = !this.mp3Path;
@@ -198,8 +198,8 @@ export class BengaliWeddingAudio {
     this.buttonEl.classList.toggle('is-playing', this.isMusicPlaying);
     this.buttonEl.setAttribute(
       'aria-label',
-      this.isMusicPlaying ? 'Pause Shehnai music' : 'Play Shehnai music'
+      this.isMusicPlaying ? 'Pause Sitar music' : 'Play Sitar music'
     );
-    this.labelEl.textContent = this.isMusicPlaying ? 'Shehnai On' : 'Shehnai Off';
+    this.labelEl.textContent = this.isMusicPlaying ? 'Sitar On' : 'Sitar Off';
   }
 }

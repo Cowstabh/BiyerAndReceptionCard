@@ -15,9 +15,9 @@ body {
   min-height: 100dvh;
   background-color: var(--bg-crimson-deep);
   background-image:
-    radial-gradient(circle at 50% 18%, rgba(166, 28, 36, 0.72), transparent 58%),
+    radial-gradient(circle at 50% 18%, rgba(158, 22, 44, 0.72), transparent 58%),
     radial-gradient(circle at 15% 85%, rgba(201, 158, 63, 0.16), transparent 45%),
-    linear-gradient(170deg, #750e17 0%, #4b070d 55%, #370408 100%);
+    linear-gradient(170deg, #6e0f20 0%, #440712 55%, #2c030a 100%);
   color: var(--ink-primary);
   font-family: var(--font-serif-en);
   line-height: 1.55;
@@ -284,10 +284,10 @@ body {
       90deg,
       rgba(255, 220, 150, 0.04) 0px,
       rgba(255, 220, 150, 0.04) 14px,
-      rgba(25, 2, 5, 0.22) 28px,
-      rgba(140, 18, 28, 0.1) 42px
+      rgba(25, 2, 5, 0.24) 28px,
+      rgba(130, 15, 36, 0.12) 42px
     ),
-    linear-gradient(180deg, #86141d 0%, #600b12 52%, #3d050a 100%);
+    linear-gradient(180deg, #7a1024 0%, #520815 52%, #33030c 100%);
   box-shadow: inset 0 0 60px rgba(24, 2, 5, 0.65);
   transition: transform 0.85s var(--ease-silk);
 }
@@ -1733,4 +1733,151 @@ body {
   font-family: var(--font-sans-en);
   font-size: 0.72rem;
   color: rgba(253, 247, 234, 0.74);
+}
+
+/* ---------- Signature Biye Fusion: Patachitra + Rajbari Enhancements ---------- */
+
+.curtain-subtitle-ribbon {
+  display: inline-block;
+  margin: 0 0 0.45rem;
+  padding: 0.18rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(242, 213, 126, 0.6);
+  background: rgba(52, 4, 12, 0.75);
+  font-family: var(--font-bn);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--gold-bright);
+}
+
+.topor-mukut-svg {
+  display: block;
+  margin: 0 auto 0.2rem;
+}
+
+.topor-stroke {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .curtain-stage .topor-stroke,
+  .book-page.is-active .topor-stroke {
+    animation: inkDraw 2.1s var(--ease-silk) both;
+  }
+
+  .prajapati-left {
+    transform-origin: 48px 24px;
+    animation: flutterLeft 2.8s ease-in-out infinite alternate;
+  }
+
+  .prajapati-right {
+    transform-origin: 92px 24px;
+    animation: flutterRight 2.8s ease-in-out 0.25s infinite alternate;
+  }
+}
+
+@keyframes inkDraw {
+  from { stroke-dashoffset: 240; opacity: 0.35; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes flutterLeft {
+  from { transform: translate(0, 0) rotate(-4deg); }
+  to { transform: translate(-2px, -3px) rotate(6deg); }
+}
+
+@keyframes flutterRight {
+  from { transform: translate(0, 0) rotate(4deg); }
+  to { transform: translate(2px, -3px) rotate(-6deg); }
+}
+
+.vow-banner {
+  margin: 0.28rem auto 0.55rem;
+  padding: 0.36rem 0.65rem;
+  max-width: 92%;
+  border-top: 1px solid rgba(158, 75, 54, 0.32);
+  border-bottom: 1px solid rgba(158, 75, 54, 0.32);
+  font-family: var(--font-bn);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--terracotta, #9e4b36);
+}
+
+/* Scalloped Rajbari Arches for Mukut (Teal) & Topor (Crimson) Families */
+.family-card--teal {
+  background: linear-gradient(180deg, rgba(26, 75, 92, 0.09) 0%, rgba(255, 252, 246, 0.96) 44%);
+  border-color: rgba(26, 75, 92, 0.45);
+  border-top-left-radius: 64px;
+  border-top-right-radius: 64px;
+}
+
+.family-card--teal .family-heading-bn {
+  color: var(--teal-rajbari, #1a4b5c);
+}
+
+.family-card--crimson {
+  background: linear-gradient(180deg, rgba(166, 28, 36, 0.08) 0%, rgba(255, 252, 246, 0.96) 44%);
+  border-color: rgba(166, 28, 36, 0.44);
+  border-top-left-radius: 64px;
+  border-top-right-radius: 64px;
+}
+
+/* Animated Khoi-daan & Yajna Agni Stage on Page 3 */
+.khoi-daan-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 0.55rem auto;
+  padding: 0.45rem 0.85rem;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 65%, rgba(255, 207, 84, 0.24), transparent 70%),
+    linear-gradient(180deg, rgba(158, 75, 54, 0.08) 0%, rgba(255, 248, 232, 0.85) 100%);
+  border: 1px solid rgba(158, 75, 54, 0.28);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .book-page.is-active .agni-flame-outer {
+    transform-origin: 50% 90%;
+    animation: flameFlicker 1.3s ease-in-out infinite alternate;
+  }
+  .book-page.is-active .khoi-grain {
+    animation: khoiFall 2.2s ease-in infinite;
+  }
+  .book-page.is-active .khoi-grain:nth-child(2) { animation-delay: 0.5s; }
+  .book-page.is-active .khoi-grain:nth-child(3) { animation-delay: 1.05s; }
+  .book-page.is-active .khoi-grain:nth-child(4) { animation-delay: 1.55s; }
+}
+
+@keyframes flameFlicker {
+  from { transform: scaleY(0.95) scaleX(1.03); opacity: 0.9; }
+  to { transform: scaleY(1.08) scaleX(0.95); opacity: 1; }
+}
+
+@keyframes khoiFall {
+  0% { transform: translateY(-6px); opacity: 0; }
+  35% { opacity: 0.95; }
+  100% { transform: translateY(10px); opacity: 0; }
+}
+
+/* Closing Deep-Stambha & Blessing Couplet Outro on Page 5 */
+.deep-stambha-outro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-bottom: 0.55rem;
+}
+
+.deep-stambha-verse {
+  margin: 0;
+  font-family: var(--font-bn);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--sindoor-deep);
 }

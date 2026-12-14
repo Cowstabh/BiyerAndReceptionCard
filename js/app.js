@@ -1,11 +1,11 @@
-import { downloadIcsEvent, getGoogleCalendarUrl } from './calendar.js?v=13';
-import { BengaliWeddingAudio } from './audio.js?v=13';
-import { decodeInviteToken } from './invite-token.js?v=13';
+import { downloadIcsEvent, getGoogleCalendarUrl } from './calendar.js?v=14';
+import { BengaliWeddingAudio } from './audio.js?v=14';
+import { decodeInviteToken } from './invite-token.js?v=14';
 
-// Reception target: Wednesday, 24 February 2027, 7:00 PM IST (+05:30)
-const RECEPTION_TIMESTAMP = new Date('2027-02-24T19:00:00+05:30').getTime();
+// Shubho Bibaho target: Monday, 22 February 2027, 7:00 PM IST (+05:30)
+const BIYE_TIMESTAMP = new Date('2027-02-22T19:00:00+05:30').getTime();
 
-const PAGE_LABELS = ['Scroll', 'পরিচিতি', 'বাংলা', 'English', 'Venue'];
+const PAGE_LABELS = ['গপ্পো', 'পরিচিতি', 'বাংলা', 'English', 'Venue'];
 
 function personalizeGuestGreeting() {
   const params = new URLSearchParams(window.location.search);
@@ -82,13 +82,13 @@ function initCountdown() {
   if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
 
   const update = () => {
-    const diff = RECEPTION_TIMESTAMP - Date.now();
+    const diff = BIYE_TIMESTAMP - Date.now();
     if (diff <= 0) {
       daysEl.textContent = '00';
       hoursEl.textContent = '00';
       minsEl.textContent = '00';
       secsEl.textContent = '00';
-      if (noteEl) noteEl.textContent = 'The Reception celebration is here!';
+      if (noteEl) noteEl.textContent = 'The Shubho Bibaho celebration is here!';
       return;
     }
 

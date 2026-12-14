@@ -1,15 +1,14 @@
-// Client-side Calendar (.ics) & Google Calendar helpers for Reception
+// Client-side Calendar (.ics) & Google Calendar helpers for Shubho Bibaho (Biye)
 
 const EVENT_DATA = {
-  title: 'Wedding Reception — Kaustabh & Sneha',
-  // 24 Feb 2027, 7:00 PM to 11:00 PM IST (UTC+5:30 => 13:30Z to 17:30Z)
-  startUtc: '20270224T133000Z',
-  endUtc: '20270224T173000Z',
-  location: 'R. P. Banquet, Sripally, Palta, Near SBI, 24 Pgs (N), West Bengal',
+  title: 'Shubho Bibaho (Wedding) — Sneha & Kaustabh',
+  // 22 Feb 2027, 7:00 PM to 11:30 PM IST (UTC+5:30 => 13:30Z to 18:00Z)
+  startUtc: '20270222T133000Z',
+  endUtc: '20270222T180000Z',
+  location: 'The Prarthana Banquet, S.N. Banerjee Road, Chiriamore, Barrackpore, Kolkata - 700120',
   description:
-    'Sri Chandan Kumar Bhowmick & Srimati Kabita Bhowmick warmly invite you to the Wedding Reception (Pritibhoj) of Kaustabh & Sneha.\\n' +
-    'Route: Get off at Palta Rail Station or Palta Bus Stand, cross the level crossing eastward, 4 minutes walking distance.\\n' +
-    'Contact: 9836037658, 8335809482, 9007834900'
+    'Sri Subir Bhattacharya & Srimati Mousumi Bhattacharya (Jayhind Pally, Barrackpore) warmly invite you to the Shubho Bibaho of their only daughter Sneha with Kaustabh.\\n' +
+    'Route: Get off at Barrackpore Rail Station, take an auto/toto to Chiriamore; beside HP Petrol Pump on S.N. Banerjee Road.'
 };
 
 function escapeIcsText(text) {
@@ -20,11 +19,11 @@ export function downloadIcsEvent() {
   const icsLines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//KaustabhWedsSneha//ReceptionInvite//EN',
+    'PRODID:-//SnehaWedsKaustabh//BiyeInvite//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    'UID:kaustabh-sneha-reception-20270224@invite',
+    'UID:sneha-kaustabh-biye-20270222@invite',
     `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
     `DTSTART:${EVENT_DATA.startUtc}`,
     `DTEND:${EVENT_DATA.endUtc}`,
@@ -40,7 +39,7 @@ export function downloadIcsEvent() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'Kaustabh-Sneha-Reception-24Feb2027.ics';
+  link.download = 'Sneha-Kaustabh-Biye-22Feb2027.ics';
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -54,9 +53,8 @@ export function getGoogleCalendarUrl() {
     dates: `${EVENT_DATA.startUtc}/${EVENT_DATA.endUtc}`,
     location: EVENT_DATA.location,
     details:
-      'Sri Chandan Kumar Bhowmick & Srimati Kabita Bhowmick request the pleasure of your presence at the Wedding Reception of Kaustabh & Sneha.\n\n' +
-      'Route: Get off at Palta Rail Station or Palta Bus Stand, cross the level crossing eastward, 4 minutes walking distance.\n' +
-      'Contact: 9836037658, 8335809482, 9007834900'
+      'Sri Subir Bhattacharya & Srimati Mousumi Bhattacharya request the pleasure of your presence at the Shubho Bibaho of Sneha & Kaustabh.\n\n' +
+      'Route: From Barrackpore Rail Station towards Chiriamore, beside HP Petrol Pump on S.N. Banerjee Road.'
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }

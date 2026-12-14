@@ -1,17 +1,20 @@
-/* Modern Crimson-Gold Storybook Edition — Champagne Ivory & Sindoor Red Palette */
+/* Signature Biye Fusion Edition — Wine-Crimson Velvet, Shantiniketan Parchment, Terracotta & Peacock Teal */
 
 :root,
-[data-theme="reception"] {
-  --bg-crimson: #6c0d15;
-  --bg-crimson-deep: #43060b;
-  --bg-page: #5b0a11;
-  --bg-card: #fdf7ea;
-  --bg-card-warm: #f8ebd0;
+[data-theme="reception"],
+[data-theme="biye"] {
+  --bg-crimson: #5c0c18;
+  --bg-crimson-deep: #36050c;
+  --bg-page: #4e0914;
+  --bg-card: #f9eed9;
+  --bg-card-warm: #eed9b2;
 
   --sindoor: #a61c24;
-  --sindoor-deep: #7f1219;
-  --olive: #6f8033;
-  --olive-soft: rgba(111, 128, 51, 0.14);
+  --sindoor-deep: #7a1019;
+  --terracotta: #9e4b36;
+  --teal-rajbari: #1a4b5c;
+  --olive: #687a32;
+  --olive-soft: rgba(104, 122, 50, 0.14);
 
   --gold: #c99e3f;
   --gold-bright: #f2d57e;
