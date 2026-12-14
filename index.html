@@ -24,74 +24,128 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="./css/tokens.css?v=6" />
-    <link rel="stylesheet" href="./css/main.css?v=6" />
+    <link rel="stylesheet" href="./css/tokens.css?v=7" />
+    <link rel="stylesheet" href="./css/main.css?v=7" />
   </head>
 
   <body>
-    <!-- Inline Heritage SVG Sprite -->
+    <!-- Heritage SVG Sprite -->
     <svg class="sr-only" aria-hidden="true">
       <defs>
-        <!-- Calligraphic Ganesha Emblem -->
-        <g id="icon-ganesha">
+        <!-- Traditional Bengali Gachkouto (Ceremonial Sindoor Casket) -->
+        <g id="icon-gachkouto">
+          <!-- Base Pedestal -->
+          <ellipse cx="40" cy="70" rx="18" ry="4.5" fill="#8c661c" />
+          <path d="M24 68 L28 56 L52 56 L56 68 Z" fill="#c99e3f" stroke="#7f1219" stroke-width="1.4" />
+          <!-- Rounded Bowl -->
           <path
-            d="M25 11c2.5-2.6 11.5-2.6 14 0M28 7.5c2-1.8 6-1.8 8 0"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.4"
-            stroke-linecap="round"
+            d="M21 44 C21 57, 59 57, 59 44 L55 38 L25 38 Z"
+            fill="#a61c24"
+            stroke="#ebd07c"
+            stroke-width="1.6"
+          />
+          <ellipse cx="40" cy="40" rx="17" ry="4" fill="#d4af37" />
+          <!-- Conical Tiered Lid -->
+          <path
+            d="M25 39 L33 17 L47 17 L55 39 Z"
+            fill="#fdf7ea"
+            stroke="#a61c24"
+            stroke-width="1.6"
+          />
+          <path d="M28 31 H52 M30.5 24 H49.5" stroke="#c99e3f" stroke-width="1.6" />
+          <!-- Gold Spire / Kalash Finial -->
+          <path d="M35 17 L40 6 L45 17 Z" fill="#ebd07c" stroke="#8c661c" stroke-width="1.2" />
+          <circle cx="40" cy="5.5" r="2.6" fill="#a61c24" stroke="#ebd07c" stroke-width="1" />
+        </g>
+
+        <!-- Knotted Gathchora (Crimson & Gold/Yellow Sacred Knot) -->
+        <g id="icon-gathchora">
+          <path d="M4 12 C12 4, 20 8, 22 12 C20 16, 12 20, 4 12 Z" fill="#a61c24" />
+          <path d="M40 12 C32 4, 24 8, 22 12 C24 16, 32 20, 40 12 Z" fill="#e6b03b" />
+          <circle cx="22" cy="12" r="4.5" fill="#7f1219" stroke="#f4d77b" stroke-width="1.4" />
+        </g>
+
+        <!-- Banana Leaf (Kola Pata) Corner Accent -->
+        <g id="icon-kola-pata">
+          <path
+            d="M4 76 C14 42, 34 18, 72 6 C54 32, 40 58, 8 78 Z"
+            fill="#6f8033"
+            opacity="0.82"
+          />
+          <path d="M6 76 C24 50, 46 28, 72 6" fill="none" stroke="#dbe6b5" stroke-width="1.2" />
+          <path
+            d="M20 78 C32 54, 48 36, 76 24 C60 48, 48 68, 22 80 Z"
+            fill="#80943d"
+            opacity="0.72"
+          />
+        </g>
+
+        <!-- Groom's Bengali Topor -->
+        <g id="icon-topor">
+          <path d="M24 4 L34 32 L14 32 Z" fill="#fffaf0" stroke="#c99e3f" stroke-width="1.5" />
+          <path d="M16 25 H32 M18.5 18 H29.5" stroke="#c99e3f" stroke-width="1.2" />
+          <rect x="11" y="32" width="26" height="6" rx="3" fill="#ebd07c" stroke="#8c661c" stroke-width="1.2" />
+          <circle cx="24" cy="4" r="2.2" fill="#a61c24" />
+        </g>
+
+        <!-- Bride's Bengali Mukut -->
+        <g id="icon-mukut">
+          <path
+            d="M10 34 C12 20, 18 12, 24 8 C30 12, 36 20, 38 34 Z"
+            fill="#fffaf0"
+            stroke="#a61c24"
+            stroke-width="1.5"
+          />
+          <path d="M14 27 Q24 20 34 27" fill="none" stroke="#c99e3f" stroke-width="1.5" />
+          <circle cx="24" cy="18" r="2.4" fill="#a61c24" />
+          <circle cx="24" cy="7" r="2" fill="#c99e3f" />
+          <rect x="9" y="33" width="30" height="5" rx="2.5" fill="#ebd07c" stroke="#a61c24" stroke-width="1.1" />
+        </g>
+
+        <!-- Red Alta Footprint (Lakshmi's Paa) -->
+        <g id="icon-alta-foot">
+          <path
+            d="M10 4 C14 4, 16 8, 15 13 C14 17, 13 20, 14 23 C14.5 25, 13 27, 10.5 27 C8 27, 7 25, 7.5 22 C8 19, 7 16, 6 12 C5 8, 6.5 4, 10 4 Z"
+            fill="currentColor"
+          />
+          <circle cx="6.5" cy="2.2" r="1.2" fill="currentColor" />
+          <circle cx="9.2" cy="1.6" r="1.3" fill="currentColor" />
+          <circle cx="11.8" cy="1.8" r="1.2" fill="currentColor" />
+          <circle cx="14.1" cy="2.6" r="1.1" fill="currentColor" />
+        </g>
+
+        <!-- Gold Butterfly -->
+        <g id="icon-butterfly">
+          <path
+            d="M12 12 C6 4, 1 5, 2 11 C3 15, 8 15, 12 12 Z M12 12 C7 14, 4 19, 8 21 C11 22, 12 17, 12 12 Z"
+            fill="#ebd07c"
+            stroke="#8c661c"
+            stroke-width="1"
           />
           <path
-            d="M22 17c4.5-3.2 15.5-3.2 20 0"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.8"
-            stroke-linecap="round"
+            d="M12 12 C18 4, 23 5, 22 11 C21 15, 16 15, 12 12 Z M12 12 C17 14, 20 19, 16 21 C13 22, 12 17, 12 12 Z"
+            fill="#ebd07c"
+            stroke="#8c661c"
+            stroke-width="1"
           />
-          <path d="M32 13.5v4" stroke="#a61c24" stroke-width="2.2" stroke-linecap="round" />
+          <line x1="12" y1="6" x2="12" y2="20" stroke="#7f1219" stroke-width="1.4" stroke-linecap="round" />
+        </g>
+
+        <!-- Anjali / Namaste Hands -->
+        <g id="icon-anjali">
           <path
-            d="M22 21c-6-1-9.5 3.5-8.5 8.5.8 4 4.8 6.5 8 5.2M42 21c6-1 9.5 3.5 8.5 8.5-.8 4-4.8 6.5-8 5.2"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.6"
-            stroke-linecap="round"
+            d="M16 4 C13 10, 11 17, 11 23 L16 26 L16 4 Z M16 4 C19 10, 21 17, 21 23 L16 26 L16 4 Z"
+            fill="#f7e3b5"
+            stroke="#a61c24"
+            stroke-width="1.5"
+            stroke-linejoin="round"
           />
-          <circle cx="27.5" cy="22.5" r="1.4" fill="currentColor" />
-          <circle cx="36.5" cy="22.5" r="1.4" fill="currentColor" />
-          <path
-            d="M32 23c0 7.5 3.8 11.5 3.8 17.2 0 5.5-4.5 9.8-10.2 9.8-4.2 0-7.1-2.6-7.1-5.8 0-2.6 2-4.4 4.4-4.4 1.8 0 3.1 1.2 3.1 2.7 0 1.3-.9 2.2-2.1 2.2"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="4.2"
-            stroke-linecap="round"
-          />
-          <path
-            d="M32 25c0 6.5 3.4 10.5 3.4 15.4 0 4.3-3.4 7.8-7.8 8.2"
-            fill="none"
-            stroke="#f4d77b"
-            stroke-width="1.1"
-            stroke-linecap="round"
-            opacity="0.85"
-          />
-          <path
-            d="M25.5 31c-2.2 1.2-3.2 3.2-2.2 5M38.5 31c1.8 1.2 2.4 2.8 1.6 4.4"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.1"
-            stroke-linecap="round"
-          />
+          <path d="M10 26 H22" stroke="#c99e3f" stroke-width="2" stroke-linecap="round" />
         </g>
 
         <!-- Hanging Marigold & Mango-Leaf Toran -->
         <g id="icon-toran">
-          <path
-            d="M10 6 Q180 42 350 6"
-            fill="none"
-            stroke="#6f8033"
-            stroke-width="2.2"
-            stroke-linecap="round"
-          />
-          <!-- Mango leaves along cord -->
+          <path d="M10 6 Q180 42 350 6" fill="none" stroke="#6f8033" stroke-width="2.2" stroke-linecap="round" />
           <path d="M40 12 L34 25 L44 23 Z" fill="#6f8033" />
           <path d="M85 19 L79 33 L89 31 Z" fill="#5e6e28" />
           <path d="M135 24 L130 38 L140 36 Z" fill="#6f8033" />
@@ -99,7 +153,6 @@
           <path d="M225 24 L220 36 L230 38 Z" fill="#6f8033" />
           <path d="M275 19 L271 31 L281 33 Z" fill="#5e6e28" />
           <path d="M320 12 L316 23 L326 25 Z" fill="#6f8033" />
-          <!-- Marigold blossoms -->
           <circle cx="62" cy="17" r="6" fill="#e67e22" />
           <circle cx="62" cy="17" r="3" fill="#f7dc6f" />
           <circle cx="110" cy="22" r="6.5" fill="#d35400" />
@@ -112,12 +165,10 @@
           <circle cx="250" cy="22" r="3" fill="#f9e79f" />
           <circle cx="298" cy="17" r="6" fill="#e67e22" />
           <circle cx="298" cy="17" r="3" fill="#f7dc6f" />
-          <!-- Center Bell / Mangalik Drop -->
           <circle cx="180" cy="25" r="7.5" fill="#a61c24" stroke="#ebd07c" stroke-width="1.5" />
           <circle cx="180" cy="25" r="2.5" fill="#ebd07c" />
         </g>
 
-        <!-- Breathing Alpona Mandala Watermark -->
         <g id="icon-alpona-mandala">
           <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 5" />
           <circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" stroke-width="1.2" />
@@ -143,34 +194,8 @@
           <circle cx="19" cy="19" r="2.2" fill="currentColor" />
         </g>
 
-        <g id="icon-floral-vine">
-          <path
-            d="M14 8 C6 45, 22 75, 12 110 C4 145, 20 175, 13 212"
-            fill="none"
-            stroke="#6f8033"
-            stroke-width="1.8"
-            stroke-linecap="round"
-          />
-          <ellipse cx="7" cy="48" rx="4.5" ry="2.2" transform="rotate(-28 7 48)" fill="#6f8033" />
-          <ellipse cx="19" cy="84" rx="4.5" ry="2.2" transform="rotate(24 19 84)" fill="#6f8033" />
-          <ellipse cx="7" cy="136" rx="4.5" ry="2.2" transform="rotate(-25 7 136)" fill="#6f8033" />
-          <ellipse cx="19" cy="176" rx="4.5" ry="2.2" transform="rotate(22 19 176)" fill="#6f8033" />
-          <circle cx="13" cy="24" r="4" fill="#a61c24" opacity="0.85" />
-          <circle cx="13" cy="24" r="1.6" fill="#ebd07c" />
-          <circle cx="13" cy="110" r="4.5" fill="#a61c24" opacity="0.85" />
-          <circle cx="13" cy="110" r="1.8" fill="#ebd07c" />
-          <circle cx="13" cy="196" r="4" fill="#a61c24" opacity="0.85" />
-          <circle cx="13" cy="196" r="1.6" fill="#ebd07c" />
-        </g>
-
         <g id="icon-alpona-divider">
-          <path
-            d="M8 9h44M90 9h44"
-            stroke="currentColor"
-            stroke-width="1.2"
-            stroke-linecap="round"
-            opacity="0.65"
-          />
+          <path d="M8 9h44M90 9h44" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.65" />
           <path
             d="M70 2c3 4 7 7 11 7-4 0-8 3-11 7-3-4-7-7-11-7 4 0 8-3 11-7z"
             fill="none"
@@ -182,13 +207,13 @@
       </defs>
     </svg>
 
-    <!-- Drifting Ambient Petals -->
     <div id="petal-layer" class="petal-layer" aria-hidden="true"></div>
 
-    <!-- Floating Top Navigation + Bengali Wedding Music Toggle -->
+    <!-- Floating Top Navigation + Music Toggle -->
     <header id="top-bar" class="top-bar" aria-label="Invitation controls">
       <nav class="page-dots" aria-label="Card pages">
-        <button type="button" class="page-nav-dot" aria-current="page">Crest</button>
+        <button type="button" class="page-nav-dot" aria-current="page">Scroll</button>
+        <button type="button" class="page-nav-dot">পরিচিতি</button>
         <button type="button" class="page-nav-dot">বাংলা</button>
         <button type="button" class="page-nav-dot">English</button>
         <button type="button" class="page-nav-dot">Venue</button>
@@ -207,22 +232,17 @@
       </button>
     </header>
 
-    <!-- Stage 1: 3D Cutout-Window Envelope Unboxing -->
+    <!-- Stage 1: Gachkouto Ceremonial Cover -->
     <section
       id="envelope-stage"
       class="envelope-stage"
-      aria-label="Reception invitation envelope"
+      aria-label="Reception invitation Gachkouto cover"
     >
       <div class="envelope-3d-wrap">
         <div class="envelope-flap" aria-hidden="true">
           <div class="envelope-flap-face"></div>
-          <svg class="envelope-flap-border" viewBox="0 0 400 112" preserveAspectRatio="none">
-            <polyline
-              points="4,4 200,104 396,4"
-              fill="none"
-              stroke="#c99e3f"
-              stroke-width="2"
-            />
+          <svg class="envelope-flap-border" viewBox="0 0 400 86" preserveAspectRatio="none">
+            <polyline points="4,4 200,80 396,4" fill="none" stroke="#ebd07c" stroke-width="2" />
           </svg>
         </div>
 
@@ -230,23 +250,30 @@
           id="wax-seal-btn"
           type="button"
           class="wax-seal-btn"
-          aria-label="Break wax seal and open invitation"
+          aria-label="Break seal and open invitation"
         >
-          <span style="font-family: var(--font-bn); font-size: 1.15rem; font-weight: 700">
+          <span style="font-family: var(--font-bn); font-size: 1.12rem; font-weight: 700">
             শ্রী
           </span>
         </button>
 
         <div class="envelope-card">
+          <svg class="kola-corner left" viewBox="0 0 80 80" aria-hidden="true">
+            <use href="#icon-kola-pata" />
+          </svg>
+          <svg class="kola-corner right" viewBox="0 0 80 80" aria-hidden="true">
+            <use href="#icon-kola-pata" />
+          </svg>
+
           <p class="envelope-blessing">॥ শ্রীশ্রীপ্রজাপতয়ে নমঃ ॥</p>
           <p id="envelope-kicker" class="envelope-kicker" hidden>Specially Addressed To</p>
           <p id="envelope-guest" class="envelope-guest">With warm regards &amp; blessings</p>
 
           <div class="window-cutout" aria-hidden="true">
             <div class="window-cutout-inner">
-              <div class="window-wood-plaque">
-                <svg width="52" height="58" viewBox="0 0 64 68" style="color: #6b3416">
-                  <use href="#icon-ganesha" />
+              <div class="gachkouto-emblem">
+                <svg width="74" height="72" viewBox="0 0 80 78">
+                  <use href="#icon-gachkouto" />
                 </svg>
               </div>
               <p class="window-names">Kaustabh &amp; Sneha</p>
@@ -263,11 +290,11 @@
       </div>
     </section>
 
-    <!-- Stage 2: Discrete Multi-Page 3D Book Format -->
+    <!-- Stage 2: 5-Page 3D Storybook Card -->
     <main class="book-shell">
       <div id="book-viewport" class="book-viewport">
-        <!-- Page 1: Heritage Crest -->
-        <section id="page-crest" class="book-page is-active" aria-labelledby="crest-title">
+        <!-- Page 1: Unfurling Parchment Scroll & Custom Bengali Couple -->
+        <section id="page-scroll" class="book-page is-active" aria-labelledby="crest-title">
           <article class="heritage-card">
             <div class="heritage-card-inner">
               <svg class="alpona-watermark" viewBox="0 0 200 200" aria-hidden="true">
@@ -285,59 +312,152 @@
               <svg class="corner-lotus br" viewBox="0 0 32 32" aria-hidden="true">
                 <use href="#icon-lotus-corner" />
               </svg>
-              <svg class="vine-side left" viewBox="0 0 28 220" aria-hidden="true">
-                <use href="#icon-floral-vine" />
-              </svg>
-              <svg class="vine-side right" viewBox="0 0 28 220" aria-hidden="true">
-                <use href="#icon-floral-vine" />
-              </svg>
 
               <div class="toran-wrap" aria-hidden="true">
-                <svg viewBox="0 0 360 44" width="100%" height="40">
+                <svg viewBox="0 0 360 44" width="100%" height="38">
                   <use href="#icon-toran" />
                 </svg>
               </div>
 
-              <div class="rajbari-arch">
-                <p class="kicker-bn">॥ শুভ প্রীতিভোজ ॥</p>
-                <p class="kicker-en">Wedding Reception</p>
+              <div class="scroll-shell">
+                <div class="scroll-roller" aria-hidden="true"></div>
+                <div class="scroll-body">
+                  <div class="scroll-names-row">
+                    <span class="scroll-bn-name">কৌস্তভ</span>
+                    <svg width="36" height="20" viewBox="0 0 44 24" aria-hidden="true">
+                      <use href="#icon-gathchora" />
+                    </svg>
+                    <span class="scroll-bn-name">স্নেহা</span>
+                  </div>
 
-                <div class="plaque-frame" aria-hidden="true">
-                  <svg width="68" height="74" viewBox="0 0 64 68" style="color: #6b3416">
-                    <use href="#icon-ganesha" />
-                  </svg>
+                  <p class="scroll-verse" lang="bn">
+                    নবজীবনের পথে মিলনের তরী,<br />
+                    বিধাতার আশীর্বাদ নিয়ে যাক ভরি।
+                  </p>
+
+                  <div class="couple-portrait-wrap">
+                    <img
+                      src="./assets/img/couple-bengali.jpg"
+                      alt="Illustrated Bengali couple Kaustabh and Sneha wearing Topor, Mukut, Benarasi, and Varmala"
+                      width="480"
+                      height="640"
+                      decoding="async"
+                      class="couple-portrait-img"
+                    />
+                  </div>
+
+                  <h1 id="crest-title" class="couple-title-en">
+                    Kaustabh <span class="couple-amp">&amp;</span> Sneha
+                  </h1>
+
+                  <div class="event-chip-row">
+                    <span class="event-chip event-chip--red">24 Feb 2027 • 7:00 PM IST</span>
+                    <span class="event-chip">১১ই ফাল্গুন, ১৪৩৩</span>
+                  </div>
+
+                  <div class="personal-note-box">
+                    <p id="personal-note-lead" class="personal-note-lead">
+                      Since we could not hand this card to you in person, we send our warmest
+                      invitation straight to your home.
+                    </p>
+                    <p id="personal-note-ps" class="personal-note-ps" hidden></p>
+                  </div>
                 </div>
-              </div>
-
-              <div class="nameplate-banner">
-                <h1 id="crest-title" class="couple-title">
-                  Kaustabh <span class="couple-amp">&amp;</span> Sneha
-                </h1>
-                <p class="couple-title-bn">কৌস্তভ ও স্নেহা</p>
-              </div>
-
-              <div class="event-chip-row">
-                <span class="event-chip event-chip--red">Wednesday, 24 Feb 2027</span>
-                <span class="event-chip">১১ই ফাল্গুন, ১৪৩৩</span>
-                <span class="event-chip">7:00 PM IST Onwards</span>
-              </div>
-
-              <p style="margin: 0; font-size: 0.96rem; color: var(--ink-secondary)">
-                R. P. Banquet &bull; Sripally, Palta (Near SBI)
-              </p>
-
-              <div class="personal-note-box">
-                <p id="personal-note-lead" class="personal-note-lead">
-                  Since we could not hand this card to you in person, we send our warmest
-                  invitation straight to your home.
-                </p>
-                <p id="personal-note-ps" class="personal-note-ps" hidden></p>
+                <div class="scroll-roller" aria-hidden="true"></div>
               </div>
             </div>
           </article>
         </section>
 
-        <!-- Page 2: Bengali Leaf (First) -->
+        <!-- Page 2: Parichiti (Two Families) & Lakshmi's Alta Footsteps -->
+        <section id="page-parichiti" class="book-page" aria-labelledby="parichiti-heading">
+          <article class="heritage-card">
+            <div class="heritage-card-inner">
+              <svg class="alpona-watermark" viewBox="0 0 200 200" aria-hidden="true">
+                <use href="#icon-alpona-mandala" />
+              </svg>
+              <svg class="corner-lotus tl" viewBox="0 0 32 32" aria-hidden="true">
+                <use href="#icon-lotus-corner" />
+              </svg>
+              <svg class="corner-lotus tr" viewBox="0 0 32 32" aria-hidden="true">
+                <use href="#icon-lotus-corner" />
+              </svg>
+              <svg class="corner-lotus bl" viewBox="0 0 32 32" aria-hidden="true">
+                <use href="#icon-lotus-corner" />
+              </svg>
+              <svg class="corner-lotus br" viewBox="0 0 32 32" aria-hidden="true">
+                <use href="#icon-lotus-corner" />
+              </svg>
+
+              <span id="parichiti-heading" class="leaf-badge leaf-badge--bn">
+                ॥ পরিচিতি ও গৃহলক্ষ্মীবরণ ॥
+              </span>
+
+              <div class="parichiti-grid" lang="bn">
+                <div class="family-card">
+                  <svg class="family-crest-icon" viewBox="0 0 48 44" aria-hidden="true">
+                    <use href="#icon-topor" />
+                  </svg>
+                  <h2 class="family-heading-bn">টোপরের পরিবার</h2>
+                  <p class="family-lines-bn">
+                    পাত্র : <strong>কৌস্তভ ভৌমিক</strong><br />
+                    পিতা : শ্রী চন্দন কুমার ভৌমিক<br />
+                    মাতা : শ্রীমতী কবিতা ভৌমিক<br />
+                    নিবাস : পলতা, উঃ ২৪ পরগনা
+                  </p>
+                </div>
+
+                <div class="family-card family-card--bride">
+                  <svg class="family-crest-icon" viewBox="0 0 48 44" aria-hidden="true">
+                    <use href="#icon-mukut" />
+                  </svg>
+                  <h2 class="family-heading-bn">মুকুটের পরিবার</h2>
+                  <p class="family-lines-bn">
+                    পাত্রী : <strong>স্নেহা ভট্টাচার্য্য</strong> (একমাত্র কন্যা)<br />
+                    পিতা : শ্রীযুক্ত সুবীর ভট্টাচার্য্য<br />
+                    মাতা : শ্রীমতী মৌসুমী ভট্টাচার্য্য<br />
+                    নিবাস : জয়হিন্দ পল্লী, ব্যারাকপুর
+                  </p>
+                </div>
+              </div>
+
+              <div class="alta-journey" lang="bn">
+                <p class="alta-caption">নববধূর গৃহলক্ষ্মীবরণ ও শুভ পদার্পণ</p>
+                <div class="alta-map-row">
+                  <div class="bari-badge">
+                    ভট্টাচার্য্য বাড়ি
+                    <span>Barrackpore</span>
+                  </div>
+
+                  <div class="alta-steps" aria-hidden="true">
+                    <svg class="alta-foot" viewBox="0 0 22 30">
+                      <use href="#icon-alta-foot" />
+                    </svg>
+                    <svg class="alta-foot" viewBox="0 0 22 30">
+                      <use href="#icon-alta-foot" />
+                    </svg>
+                    <svg class="alta-foot" viewBox="0 0 22 30">
+                      <use href="#icon-alta-foot" />
+                    </svg>
+                    <svg class="alta-foot" viewBox="0 0 22 30">
+                      <use href="#icon-alta-foot" />
+                    </svg>
+                    <svg class="alta-foot" viewBox="0 0 22 30">
+                      <use href="#icon-alta-foot" />
+                    </svg>
+                  </div>
+
+                  <div class="bari-badge bari-badge--groom">
+                    ভৌমিক বাড়ি
+                    <span>Palta</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Page 3: Bengali Leaf -->
         <section id="page-bengali" class="book-page" aria-labelledby="bengali-heading">
           <article class="heritage-card">
             <div class="heritage-card-inner">
@@ -357,9 +477,17 @@
                 <use href="#icon-lotus-corner" />
               </svg>
 
-              <span id="bengali-heading" class="leaf-badge leaf-badge--bn">
-                ॥ শুভ প্রীতিভোজ ॥
-              </span>
+              <div class="butterfly-header">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#icon-butterfly" />
+                </svg>
+                <span id="bengali-heading" class="leaf-badge leaf-badge--bn">
+                  ॥ শুভ প্রীতিভোজ ॥
+                </span>
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#icon-butterfly" />
+                </svg>
+              </div>
 
               <div class="bn-copy" lang="bn">
                 <p id="bn-salutation" class="bn-salutation" hidden></p>
@@ -407,7 +535,7 @@
           </article>
         </section>
 
-        <!-- Page 3: English Leaf (Second) -->
+        <!-- Page 4: English Leaf -->
         <section id="page-english" class="book-page" aria-labelledby="english-heading">
           <article class="heritage-card">
             <div class="heritage-card-inner">
@@ -427,7 +555,15 @@
                 <use href="#icon-lotus-corner" />
               </svg>
 
-              <span class="leaf-badge">Invitation</span>
+              <div class="butterfly-header">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#icon-butterfly" />
+                </svg>
+                <span class="leaf-badge">Invitation</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                  <use href="#icon-butterfly" />
+                </svg>
+              </div>
 
               <div class="en-copy">
                 <p id="en-salutation" class="en-salutation" hidden></p>
@@ -469,7 +605,7 @@
           </article>
         </section>
 
-        <!-- Page 4: Countdown, Visual Route, Calendar & Blessings -->
+        <!-- Page 5: Venue, Countdown, Save The Date & Blessings -->
         <section id="page-venue" class="book-page" aria-labelledby="venue-heading">
           <article class="heritage-card">
             <div class="heritage-card-inner">
@@ -487,13 +623,10 @@
               </svg>
 
               <span id="venue-heading" class="leaf-badge">
-                স্থান, সময় ও যোগাযোগ &bull; Venue &amp; Details
+                স্থান, সময় ও যোগাযোগ &bull; Save The Date
               </span>
 
-              <p
-                id="cd-status"
-                style="margin: 0; font-size: 0.94rem; color: var(--ink-secondary)"
-              >
+              <p id="cd-status" style="margin: 0.35rem 0 0; font-size: 0.9rem; color: var(--ink-secondary)">
                 Counting down to Wednesday, 24 Feb 2027 &bull; 7:00 PM IST
               </p>
 
@@ -538,9 +671,7 @@
                 </p>
 
                 <h3 class="route-title-en">R. P. Banquet</h3>
-                <p class="route-addr-en">
-                  Sripally, Palta, Near SBI, 24 Pgs (N), West Bengal
-                </p>
+                <p class="route-addr-en">Sripally, Palta, Near SBI, 24 Pgs (N), West Bengal</p>
 
                 <div class="route-strip">
                   <div class="route-stop">
@@ -589,7 +720,13 @@
                 </div>
               </div>
 
-              <div class="blessing-box">
+              <div class="save-date-closing">
+                <svg width="30" height="28" viewBox="0 0 32 30" aria-hidden="true">
+                  <use href="#icon-anjali" />
+                </svg>
+                <p class="anjali-quote">
+                  Your presence will be our greatest gift. &mdash; Bhowmick Family
+                </p>
                 <button id="btn-blessing" type="button" class="blessing-btn">
                   <span>আশীর্বাদ ও শুভেচ্ছা জানান &bull; Shower Blessings</span>
                 </button>
@@ -600,18 +737,18 @@
         </section>
       </div>
 
-      <!-- Book Navigation Bar (Previous / Page X of 4 / Next) -->
+      <!-- Book Navigation Bar (Previous / Page X of 5 / Next) -->
       <div class="book-controls" aria-label="Book page navigation">
         <button id="btn-prev-page" type="button" class="book-arrow-btn" disabled>
           <span>← Previous</span>
         </button>
-        <span id="book-page-counter" class="book-page-counter">Page 1 of 4</span>
+        <span id="book-page-counter" class="book-page-counter">Page 1 of 5</span>
         <button
           id="btn-next-page"
           type="button"
           class="book-arrow-btn book-arrow-btn--next"
         >
-          <span id="next-page-label">বাংলা →</span>
+          <span id="next-page-label">পরিচিতি →</span>
         </button>
       </div>
 
@@ -620,6 +757,6 @@
       </footer>
     </main>
 
-    <script type="module" src="./js/app.js?v=6"></script>
+    <script type="module" src="./js/app.js?v=7"></script>
   </body>
 </html>
