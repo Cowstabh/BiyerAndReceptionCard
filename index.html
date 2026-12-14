@@ -24,8 +24,8 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="./css/tokens.css?v=15" />
-    <link rel="stylesheet" href="./css/main.css?v=15" />
+    <link rel="stylesheet" href="./css/tokens.css?v=16" />
+    <link rel="stylesheet" href="./css/main.css?v=16" />
   </head>
 
   <body>
@@ -126,6 +126,21 @@
           <circle cx="16" cy="37" r="1.2" fill="#fdf7ea" />
           <circle cx="16" cy="44" r="1.2" fill="#fdf7ea" />
           <path d="M8 53 H24 L27 59 H5 Z" fill="#c69a3c" stroke="#7a1019" stroke-width="1.1" />
+        </g>
+
+        <!-- Chalk-White Vertical Alpona Leaf Pillar (KraftKanya Smaraklipi border) -->
+        <g id="icon-chalk-pillar">
+          <line x1="14" y1="4" x2="14" y2="116" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <path
+            d="M14 16 C8 14, 5 18, 14 22 M14 28 C20 26, 23 30, 14 34 M14 40 C8 38, 5 42, 14 46
+               M14 52 C20 50, 23 54, 14 58 M14 64 C8 62, 5 66, 14 70 M14 76 C20 74, 23 78, 14 82
+               M14 88 C8 86, 5 90, 14 94 M14 100 C20 98, 23 102, 14 106"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+            stroke-linecap="round"
+          />
+          <circle cx="14" cy="112" r="2.2" fill="#f4d67c" />
         </g>
 
         <g id="icon-gathchora">
@@ -432,80 +447,81 @@
           </article>
         </section>
 
-        <!-- Page 2: KraftKanya Terracotta Slate + OneMake Teal/Crimson Rajbari Niches -->
+        <!-- Page 2: KraftKanya Terracotta Chalk-Alpona "Parichiti & Smaraklipi" Folio -->
         <section id="page-parichiti" class="book-page" aria-labelledby="parichiti-heading">
-          <article class="kagaj-sheet">
+          <article class="smaraklipi-folio" lang="bn">
+            <svg class="folio-kola-tl" viewBox="0 0 80 80" aria-hidden="true">
+              <use href="#icon-kola-pata" />
+            </svg>
+            <svg class="folio-kola-tr" viewBox="0 0 80 80" aria-hidden="true">
+              <use href="#icon-kola-pata" />
+            </svg>
+
             <div class="toran-wrap stagger-1" aria-hidden="true">
-              <svg viewBox="0 0 360 44" width="100%" height="34">
+              <svg viewBox="0 0 360 44" width="100%" height="32">
                 <use href="#icon-toran" />
               </svg>
             </div>
 
-            <div class="terracotta-slate stagger-2" lang="bn">
-              <h2 id="parichiti-heading" class="chalk-heading-bn">॥ পরিচিতি ও বিবাহ বন্ধন ॥</h2>
+            <h2 id="parichiti-heading" class="smaraklipi-heading stagger-1">পরিচিতি</h2>
 
-              <div class="rajbari-niche-grid">
-                <div class="rajbari-niche rajbari-niche--teal">
-                  <svg class="niche-crest" viewBox="0 0 48 44" aria-hidden="true">
-                    <use href="#icon-mukut" />
-                  </svg>
-                  <h3 class="niche-title-bn">মুকুটের পরিবার</h3>
-                  <p class="niche-lines-bn">
-                    পাত্রী : <strong>স্নেহা ভট্টাচার্য্য</strong> (একমাত্র কন্যা)<br />
-                    পিতা : শ্রীযুক্ত সুবীর ভট্টাচার্য্য<br />
-                    মাতা : শ্রীমতী মৌসুমী ভট্টাচার্য্য<br />
-                    ভ্রাতা : শ্রী সায়ক ভট্টাচার্য্য<br />
-                    নিবাস : জয়হিন্দ পল্লী, ব্যারাকপুর
-                  </p>
-                </div>
-
-                <div class="rajbari-niche rajbari-niche--crimson">
-                  <svg class="niche-crest" viewBox="0 0 48 44" aria-hidden="true">
-                    <use href="#icon-topor" />
-                  </svg>
-                  <h3 class="niche-title-bn">টোপরের পরিবার</h3>
-                  <p class="niche-lines-bn">
-                    পাত্র : <strong>কৌস্তভ ভৌমিক</strong><br />
-                    পিতা : শ্রী চন্দন কুমার ভৌমিক<br />
-                    মাতা : শ্রীমতী কবিতা ভৌমিক<br />
-                    ভ্রাতা : শ্রী সৌম্যদীপ ভৌমিক<br />
-                    নিবাস : পলতা, উঃ ২৪ পরগনা
-                  </p>
-                </div>
+            <div class="patachitra-family-columns stagger-2">
+              <div class="patachitra-col">
+                <svg class="patachitra-crest" viewBox="0 0 48 44" aria-hidden="true">
+                  <use href="#icon-mukut" />
+                </svg>
+                <p class="patachitra-role">কন্যাপক্ষ &bull; মুকুটের পরিবার</p>
+                <p class="patachitra-lines">
+                  <strong>আয়ুষ্মতী স্নেহা</strong><br />
+                  (একমাত্র কন্যা)<br />
+                  পিতা: শ্রীযুক্ত সুবীর ভট্টাচার্য্য<br />
+                  মাতা: শ্রীমতী মৌসুমী ভট্টাচার্য্য<br />
+                  ভ্রাতা: শ্রী সায়ক ভট্টাচার্য্য<br />
+                  নিবাস: জয়হিন্দ পল্লী, ব্যারাকপুর
+                </p>
               </div>
 
-              <div class="chalk-alpona-trail stagger-3">
-                <p class="chalk-trail-caption">লক্ষ্মী-পদ ও শুভ বিবাহযাত্রা</p>
-                <div class="alta-map-row">
-                  <div class="chalk-bari-tag">
-                    ভট্টাচার্য্য বাড়ি
-                    <span>Barrackpore</span>
-                  </div>
-
-                  <div class="alta-steps" aria-hidden="true">
-                    <svg class="alta-foot" viewBox="0 0 22 30">
-                      <use href="#icon-alta-foot" />
-                    </svg>
-                    <svg class="alta-foot" viewBox="0 0 22 30">
-                      <use href="#icon-alta-foot" />
-                    </svg>
-                    <svg class="alta-foot" viewBox="0 0 22 30">
-                      <use href="#icon-alta-foot" />
-                    </svg>
-                    <svg class="alta-foot" viewBox="0 0 22 30">
-                      <use href="#icon-alta-foot" />
-                    </svg>
-                    <svg class="alta-foot" viewBox="0 0 22 30">
-                      <use href="#icon-alta-foot" />
-                    </svg>
-                  </div>
-
-                  <div class="chalk-bari-tag">
-                    প্রার্থনা ব্যাঙ্কোয়েট
-                    <span>Shubho Bibaho</span>
-                  </div>
-                </div>
+              <div class="patachitra-col">
+                <svg class="patachitra-crest" viewBox="0 0 48 44" aria-hidden="true">
+                  <use href="#icon-topor" />
+                </svg>
+                <p class="patachitra-role">বরপক্ষ &bull; টোপরের পরিবার</p>
+                <p class="patachitra-lines">
+                  <strong>আয়ুষ্মান্ কৌস্তভ</strong><br />
+                  (জ্যেষ্ঠ পুত্র)<br />
+                  পিতা: শ্রী চন্দন কুমার ভৌমিক<br />
+                  মাতা: শ্রীমতী কবিতা ভৌমিক<br />
+                  ভ্রাতা: শ্রী সৌম্যদীপ ভৌমিক<br />
+                  নিবাস: পলতা, উঃ ২৪ পরগনা
+                </p>
               </div>
+            </div>
+
+            <div class="smaraklipi-chronicle stagger-3">
+              <svg class="chalk-pillar-svg" viewBox="0 0 28 120" aria-hidden="true">
+                <use href="#icon-chalk-pillar" />
+              </svg>
+
+              <div class="smaraklipi-body">
+                <h3 class="smaraklipi-title">স্মারকলিপি</h3>
+                <p class="smaraklipi-item">
+                  <strong>শুভবিবাহ :</strong>
+                  ৯ই ফাল্গুন, ১৪৩৩ (ইং ২২শে ফেব্রুয়ারী, ২০২৭)<br />
+                  সোমবার, সন্ধ্যা ৭ ঘটিকা হইতে
+                </p>
+                <p class="smaraklipi-item">
+                  <strong>শুভ অনুষ্ঠান :</strong>
+                  বরবরণ &bull; শুভদৃষ্টি &bull; মালাবদল &bull; খইদান
+                </p>
+                <p class="smaraklipi-item">
+                  <strong>বিবাহ বাসর :</strong>
+                  প্রার্থনা ব্যাঙ্কোয়েট, চিড়িয়ামোড়, ব্যারাকপুর
+                </p>
+              </div>
+
+              <svg class="chalk-pillar-svg" viewBox="0 0 28 120" aria-hidden="true">
+                <use href="#icon-chalk-pillar" />
+              </svg>
             </div>
           </article>
         </section>
@@ -775,6 +791,6 @@
       </footer>
     </main>
 
-    <script type="module" src="./js/app.js?v=15"></script>
+    <script type="module" src="./js/app.js?v=16"></script>
   </body>
 </html>

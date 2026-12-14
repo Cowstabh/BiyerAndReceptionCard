@@ -821,165 +821,149 @@ body {
   color: var(--olive);
 }
 
-/* ---------- Page 2: KraftKanya Terracotta Slate + OneMake Rajbari Teal/Crimson Arches ---------- */
+/* ---------- Page 2: Video 2 Terracotta Chalk-Alpona "Parichiti & Smaraklipi" Folio ---------- */
 
-.terracotta-slate {
+.smaraklipi-folio {
   position: relative;
-  border-radius: 16px;
-  padding: 1.15rem 0.85rem 1.05rem;
+  border-radius: var(--radius-card);
+  padding: 0.95rem 0.85rem 1.25rem;
   background:
-    radial-gradient(circle at 50% 10%, rgba(255, 224, 178, 0.12), transparent 60%),
-    linear-gradient(175deg, #9f523d 0%, #863e2c 58%, #6d2f20 100%);
-  border: 2px solid #d4a656;
-  box-shadow:
-    inset 0 0 0 4px rgba(253, 246, 230, 0.22),
-    0 14px 30px rgba(48, 18, 12, 0.28);
-  color: #fdf5e4;
+    radial-gradient(circle at 50% 15%, rgba(255, 224, 178, 0.14), transparent 58%),
+    linear-gradient(175deg, #9d523d 0%, #863e2c 58%, #6d2f20 100%);
+  border: 3px solid #ead6b0;
+  outline: 2px dashed rgba(244, 214, 124, 0.52);
+  outline-offset: -9px;
+  box-shadow: var(--shadow-card);
+  color: #fdf6e6;
+  text-align: center;
+  overflow: hidden;
 }
 
-.chalk-heading-bn {
-  margin: 0.2rem 0 0.75rem;
+@media (min-width: 520px) {
+  .smaraklipi-folio {
+    padding: 1.25rem 1.35rem 1.5rem;
+  }
+}
+
+.folio-kola-tl,
+.folio-kola-tr {
+  position: absolute;
+  top: -8px;
+  width: 68px;
+  height: 68px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.folio-kola-tl {
+  left: -8px;
+  transform: rotate(105deg);
+}
+
+.folio-kola-tr {
+  right: -8px;
+  transform: scaleX(-1) rotate(105deg);
+}
+
+.smaraklipi-heading {
+  margin: 0.15rem 0 0.65rem;
   font-family: var(--font-bn);
-  font-size: 1.25rem;
+  font-size: 1.28rem;
   font-weight: 700;
-  color: #fff6df;
+  color: #fff8e6;
   letter-spacing: 0.04em;
 }
 
-.rajbari-niche-grid {
+.patachitra-family-columns {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.8rem;
-  margin-bottom: 0.85rem;
-}
-
-@media (min-width: 450px) {
-  .rajbari-niche-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.rajbari-niche {
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  align-items: start;
+  margin-bottom: 0.9rem;
   position: relative;
-  padding: 1.05rem 0.75rem 0.85rem;
-  border-radius: 110px 110px 16px 16px;
-  border: 2px solid #ebd07c;
-  box-shadow: inset 0 0 0 3px rgba(255, 248, 232, 0.22), 0 10px 22px rgba(20, 8, 6, 0.28);
-  color: #fdf6e6;
 }
 
-.rajbari-niche--teal {
-  background: linear-gradient(180deg, #1b5266 0%, #123a48 100%);
+.patachitra-family-columns::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.35rem;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(244, 214, 124, 0.55), transparent);
 }
 
-.rajbari-niche--crimson {
-  background: linear-gradient(180deg, #8b1c23 0%, #631016 100%);
+.patachitra-col {
+  padding: 0.1rem 0.28rem;
 }
 
-.niche-crest {
-  width: 46px;
-  height: 42px;
-  margin: 0 auto 0.25rem;
+.patachitra-crest {
+  width: 44px;
+  height: 40px;
+  margin: 0 auto 0.22rem;
   display: block;
 }
 
-.niche-title-bn {
-  margin: 0 0 0.35rem;
+.patachitra-role {
+  margin: 0 0 0.25rem;
   font-family: var(--font-bn);
-  font-size: 1rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--gold-bright);
 }
 
-.niche-lines-bn {
+.patachitra-lines {
   margin: 0;
   font-family: var(--font-bn);
-  font-size: 0.81rem;
-  line-height: 1.62;
-  color: rgba(255, 247, 230, 0.94);
+  font-size: clamp(0.71rem, 2.3vw, 0.83rem);
+  line-height: 1.6;
+  color: rgba(255, 248, 232, 0.94);
 }
 
-.niche-lines-bn strong {
+.patachitra-lines strong {
   color: #ffffff;
-  font-size: 0.9rem;
+  font-size: clamp(0.79rem, 2.5vw, 0.91rem);
+  display: inline-block;
+  margin-bottom: 0.08rem;
 }
 
-.chalk-alpona-trail {
-  padding: 0.65rem 0.75rem;
-  border-radius: 12px;
-  border: 1px dashed rgba(255, 245, 218, 0.45);
-  background: rgba(58, 22, 14, 0.28);
+.smaraklipi-chronicle {
+  display: grid;
+  grid-template-columns: 28px 1fr 28px;
+  align-items: center;
+  gap: 0.35rem;
+  padding-top: 0.72rem;
+  border-top: 1px dashed rgba(244, 214, 124, 0.48);
 }
 
-.chalk-trail-caption {
-  margin: 0 0 0.45rem;
+.chalk-pillar-svg {
+  width: 26px;
+  height: 118px;
+  color: rgba(255, 247, 230, 0.82);
+}
+
+.smaraklipi-body {
   font-family: var(--font-bn);
-  font-size: 0.82rem;
-  font-weight: 600;
+  line-height: 1.62;
+}
+
+.smaraklipi-title {
+  margin: 0 0 0.38rem;
+  font-size: 1.15rem;
+  font-weight: 700;
   color: var(--gold-bright);
 }
 
-.alta-map-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.35rem;
+.smaraklipi-item {
+  margin: 0.3rem 0;
+  font-size: clamp(0.78rem, 2.4vw, 0.88rem);
+  color: rgba(255, 248, 232, 0.94);
 }
 
-.chalk-bari-tag {
-  flex: none;
-  padding: 0.36rem 0.56rem;
-  border-radius: 10px;
-  background: rgba(255, 248, 232, 0.14);
-  border: 1px solid rgba(244, 214, 124, 0.55);
-  font-family: var(--font-bn);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #fff8e6;
-  line-height: 1.25;
-}
-
-.chalk-bari-tag span {
+.smaraklipi-item strong {
   display: block;
-  font-family: var(--font-sans-en);
-  font-size: 0.62rem;
-  font-weight: 600;
-  color: rgba(244, 214, 124, 0.88);
-}
-
-.alta-steps {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  padding: 0 0.2rem;
-}
-
-.alta-foot {
-  width: 15px;
-  height: 20px;
-  color: #fff6df;
-  opacity: 0.92;
-}
-
-.alta-foot:nth-child(even) { transform: translateY(4px) rotate(82deg); }
-.alta-foot:nth-child(odd) { transform: translateY(-4px) rotate(74deg); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .book-page.is-active .alta-foot {
-    opacity: 0;
-    animation: footStepIn 0.45s var(--ease-silk) forwards;
-  }
-  .book-page.is-active .alta-foot:nth-child(1) { animation-delay: 0.18s; }
-  .book-page.is-active .alta-foot:nth-child(2) { animation-delay: 0.34s; }
-  .book-page.is-active .alta-foot:nth-child(3) { animation-delay: 0.5s; }
-  .book-page.is-active .alta-foot:nth-child(4) { animation-delay: 0.66s; }
-  .book-page.is-active .alta-foot:nth-child(5) { animation-delay: 0.82s; }
-}
-
-@keyframes footStepIn {
-  from { opacity: 0; scale: 0.65; }
-  to { opacity: 0.92; scale: 1; }
+  color: #fff6dc;
+  font-size: clamp(0.8rem, 2.5vw, 0.9rem);
 }
 
 /* ---------- Page 3: Video 1 Damask Patrika + Crimson Scalloped Jhalar Canopy (step_18_shot_3) ---------- */
