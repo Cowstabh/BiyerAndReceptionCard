@@ -1,40 +1,45 @@
-/* Signature Biye Fusion Edition — Wine-Crimson Velvet, Shantiniketan Parchment, Terracotta & Peacock Teal */
+/* Biye Signature Fusion — Midnight Peacock Teal, Fibrous Kagaj Parchment, Terracotta & Rajbari Crimson */
 
 :root,
-[data-theme="reception"],
 [data-theme="biye"] {
-  --bg-crimson: #5c0c18;
-  --bg-crimson-deep: #36050c;
-  --bg-page: #4e0914;
-  --bg-card: #f9eed9;
-  --bg-card-warm: #eed9b2;
+  --bg-teal: #154050;
+  --bg-teal-deep: #09222c;
+  --bg-terracotta: #964935;
+  --bg-terracotta-deep: #723222;
+  --bg-kagaj: #efe1c4;
+  --bg-kagaj-warm: #e4cfab;
+  --bg-card: #f6ebd4;
 
-  --sindoor: #a61c24;
-  --sindoor-deep: #7a1019;
-  --terracotta: #9e4b36;
-  --teal-rajbari: #1a4b5c;
-  --olive: #687a32;
-  --olive-soft: rgba(104, 122, 50, 0.14);
+  --sindoor: #961b22;
+  --sindoor-deep: #6b0f15;
+  --terracotta: #964935;
+  --teal-rajbari: #17495b;
+  --olive: #5b752c;
 
-  --gold: #c99e3f;
-  --gold-bright: #f2d57e;
-  --gold-dark: #8c661c;
+  --gold: #c69a3c;
+  --gold-bright: #f4d67c;
+  --gold-dark: #855e18;
 
   --ink-primary: #2a1814;
-  --ink-secondary: #583b32;
-  --ink-muted: #7b5d50;
-  --ink-on-dark: #fdf7ea;
+  --ink-secondary: #4e3229;
+  --ink-muted: #705245;
+  --ink-on-dark: #fdf6e6;
+
+  /* Compatibility aliases for shared private generator */
+  --bg-crimson: #154050;
+  --bg-crimson-deep: #09222c;
+  --bg-card-warm: #e4cfab;
 
   --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
   --font-serif-en: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans-en: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-bn: 'Noto Serif Bengali', 'Bangla MN', 'Kohinoor Bangla', serif;
 
-  --radius-card: 22px;
+  --radius-card: 20px;
   --radius-pill: 999px;
   --shadow-card:
-    0 28px 60px -12px rgba(24, 3, 6, 0.55),
-    0 6px 20px rgba(201, 158, 63, 0.18);
+    0 28px 60px -12px rgba(4, 16, 22, 0.65),
+    0 6px 20px rgba(198, 154, 60, 0.2);
 
   --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
 }
