@@ -25,7 +25,9 @@
         margin: 0;
         min-height: 100dvh;
         padding: 1.5rem 1rem 2.5rem;
-        background: linear-gradient(165deg, #f8edd9 0%, #efdab8 100%);
+        background:
+          radial-gradient(circle at 50% 18%, rgba(166, 28, 36, 0.72), transparent 58%),
+          linear-gradient(170deg, #750e17 0%, #4b070d 55%, #370408 100%);
         color: var(--ink-primary);
         font-family: var(--font-sans-en);
         display: flex;
@@ -37,9 +39,15 @@
         width: min(100%, 540px);
         padding: 1.65rem 1.35rem;
         border-radius: 18px;
-        background: var(--bg-card);
-        border: 2px solid var(--gold);
-        box-shadow: var(--shadow-card);
+        background:
+          radial-gradient(circle at 50% 0%, rgba(255, 250, 238, 0.96), transparent 60%),
+          var(--bg-card);
+        border: 2px solid var(--gold-bright);
+        outline: 1px solid rgba(201, 158, 63, 0.55);
+        outline-offset: -8px;
+        box-shadow:
+          0 24px 55px rgba(25, 2, 5, 0.45),
+          0 0 0 1px rgba(201, 158, 63, 0.35);
       }
 
       .eyebrow {
