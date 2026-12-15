@@ -4,15 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Shubho Bibaho Link Generator — Sneha &amp; Kaustabh</title>
+    <title>Shubho Bibaho Private Invite Studio — Sneha &amp; Kaustabh</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+Bengali:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+Bengali:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/tokens.css?v=17" />
+    <link rel="stylesheet" href="./css/tokens.css?v=18" />
 
     <style>
       *,
@@ -26,8 +26,9 @@
         min-height: 100dvh;
         padding: 1.5rem 1rem 2.5rem;
         background:
-          radial-gradient(circle at 50% 18%, rgba(166, 28, 36, 0.72), transparent 58%),
-          linear-gradient(170deg, #750e17 0%, #4b070d 55%, #370408 100%);
+          radial-gradient(circle at 50% 14%, rgba(243, 156, 18, 0.28), transparent 54%),
+          radial-gradient(circle at 86% 84%, rgba(14, 94, 111, 0.36), transparent 48%),
+          linear-gradient(170deg, #a31820 0%, #720c13 56%, #4a060b 100%);
         color: var(--ink-primary);
         font-family: var(--font-sans-en);
         display: flex;
@@ -36,18 +37,16 @@
       }
 
       .panel {
-        width: min(100%, 540px);
+        width: min(100%, 560px);
         padding: 1.65rem 1.35rem;
-        border-radius: 18px;
+        border-radius: 22px;
         background:
           radial-gradient(circle at 50% 0%, rgba(255, 250, 238, 0.96), transparent 60%),
           var(--bg-card);
-        border: 2px solid var(--gold-bright);
-        outline: 1px solid rgba(201, 158, 63, 0.55);
+        border: 3px solid var(--genda);
+        outline: 2px solid var(--sindoor);
         outline-offset: -8px;
-        box-shadow:
-          0 24px 55px rgba(25, 2, 5, 0.45),
-          0 0 0 1px rgba(201, 158, 63, 0.35);
+        box-shadow: var(--shadow-card);
       }
 
       .eyebrow {
@@ -56,84 +55,101 @@
         font-weight: 700;
         letter-spacing: 0.14em;
         text-transform: uppercase;
-        color: var(--olive);
+        color: var(--sindoor);
       }
 
       h1 {
         margin: 0 0 0.35rem;
         font-family: var(--font-display);
-        font-size: 1.45rem;
+        font-size: 1.48rem;
         color: var(--sindoor-deep);
       }
 
       .subtitle {
-        margin: 0 0 1.2rem;
-        font-size: 0.85rem;
-        color: var(--ink-secondary);
+        margin: 0 0 1.1rem;
+        font-size: 0.88rem;
         line-height: 1.5;
+        color: var(--ink-secondary);
       }
 
       label,
       .field-label {
         display: block;
-        margin-bottom: 0.38rem;
-        font-size: 0.8rem;
+        margin: 0 0 0.35rem;
+        font-size: 0.76rem;
         font-weight: 700;
-        color: var(--ink-primary);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
       }
 
       .name-input {
         width: 100%;
-        padding: 0.76rem 0.92rem;
+        padding: 0.74rem 0.9rem;
+        margin-bottom: 0.85rem;
         border-radius: 12px;
-        border: 1.5px solid rgba(166, 28, 36, 0.35);
-        background: #fffdf8;
+        border: 1.5px solid rgba(200, 29, 37, 0.38);
+        background: #fffcf5;
         color: var(--ink-primary);
         font-family: var(--font-sans-en);
         font-size: 0.94rem;
-        margin-bottom: 0.9rem;
       }
 
       .name-input:focus {
-        outline: 2px solid var(--sindoor);
+        outline: 2px solid var(--genda);
         border-color: var(--sindoor);
       }
 
       .tone-row {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        display: flex;
+        flex-wrap: wrap;
         gap: 0.45rem;
-        margin-bottom: 0.95rem;
+        margin-bottom: 0.85rem;
       }
 
       .tone-btn {
-        border: 1px solid rgba(166, 28, 36, 0.32);
-        background: #fffaf0;
+        border: 1.5px solid rgba(200, 29, 37, 0.35);
+        background: #fffcf5;
         color: var(--ink-secondary);
-        border-radius: 10px;
-        padding: 0.52rem 0.4rem;
+        border-radius: 999px;
+        padding: 0.44rem 0.85rem;
         font-family: var(--font-sans-en);
-        font-size: 0.76rem;
+        font-size: 0.78rem;
         font-weight: 600;
         cursor: pointer;
-        text-align: center;
       }
 
       .tone-btn[aria-pressed="true"] {
-        background: var(--sindoor);
-        color: var(--ink-on-dark);
-        border-color: var(--gold-dark);
+        background: linear-gradient(135deg, var(--sindoor), #860d14);
+        color: #fff9ee;
+        border-color: var(--genda);
       }
 
       .url-box {
-        padding: 0.72rem 0.88rem;
+        padding: 0.68rem 0.85rem;
+        margin-bottom: 0.8rem;
         border-radius: 12px;
-        background: rgba(247, 227, 181, 0.45);
-        border: 1px dashed rgba(140, 102, 28, 0.55);
-        font-size: 0.76rem;
-        color: var(--ink-secondary);
+        background: #eef7f8;
+        border: 1.5px solid rgba(14, 94, 111, 0.35);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.79rem;
+        font-weight: 600;
+        color: var(--teal-rajbari);
         word-break: break-all;
+      }
+
+      .wa-preview {
+        padding: 0.78rem 0.9rem;
         margin-bottom: 0.9rem;
+        border-radius: 12px;
+        background: #e9f7ed;
+        border: 1px solid rgba(31, 122, 67, 0.35);
+        font-family: var(--font-sans-en);
+        font-size: 0.8rem;
+        line-height: 1.52;
+        color: #163a24;
+        white-space: pre-wrap;
+        word-break: break-word;
       }
 
       .btn-grid {
@@ -154,24 +170,29 @@
         justify-content: center;
         padding: 0.72rem 1rem;
         border-radius: 12px;
-        border: 1px solid rgba(166, 28, 36, 0.35);
-        background: #fffaf0;
+        border: 1.5px solid rgba(200, 29, 37, 0.38);
+        background: #fffcf5;
         color: var(--sindoor-deep);
         font-family: var(--font-sans-en);
-        font-size: 0.84rem;
+        font-size: 0.82rem;
         font-weight: 600;
         text-decoration: none;
         cursor: pointer;
       }
 
       .btn--primary {
-        background: linear-gradient(135deg, var(--sindoor) 0%, #86141b 100%);
-        color: var(--ink-on-dark);
-        border-color: var(--gold-dark);
+        background: linear-gradient(135deg, var(--sindoor) 0%, #860d14 100%);
+        color: #fff9ee;
+        border-color: var(--genda);
+      }
+
+      .btn--gold {
+        background: linear-gradient(135deg, #ffd15c 0%, #f39c12 100%);
+        color: #4a060b;
+        border-color: var(--sindoor);
       }
 
       .btn--wa {
-        grid-column: 1 / -1;
         background: #1f7a43;
         color: #fff;
         border-color: #165a31;
@@ -182,14 +203,14 @@
         margin: 0.65rem 0 0;
         font-size: 0.8rem;
         font-weight: 600;
-        color: var(--olive);
+        color: var(--emerald-pata);
         text-align: center;
       }
 
       .history-wrap {
-        margin-top: 1.35rem;
-        padding-top: 1.1rem;
-        border-top: 1px solid rgba(201, 158, 63, 0.45);
+        margin-top: 1.25rem;
+        padding-top: 1rem;
+        border-top: 1.5px dashed rgba(243, 156, 18, 0.65);
       }
 
       .history-header {
@@ -201,7 +222,7 @@
 
       .history-header h2 {
         margin: 0;
-        font-size: 0.84rem;
+        font-size: 0.82rem;
         letter-spacing: 0.06em;
         text-transform: uppercase;
         color: var(--ink-muted);
@@ -222,8 +243,8 @@
         gap: 0.5rem;
         padding: 0.55rem 0.75rem;
         border-radius: 10px;
-        background: rgba(255, 250, 240, 0.9);
-        border: 1px solid rgba(201, 158, 63, 0.4);
+        background: rgba(255, 252, 245, 0.92);
+        border: 1px solid rgba(243, 156, 18, 0.5);
         font-size: 0.84rem;
       }
 
@@ -234,7 +255,7 @@
       }
 
       .mini-btn {
-        border: 1px solid rgba(166, 28, 36, 0.3);
+        border: 1px solid rgba(200, 29, 37, 0.32);
         background: #fff;
         color: var(--sindoor-deep);
         border-radius: 8px;
@@ -247,11 +268,11 @@
   </head>
   <body>
     <main class="panel">
-      <p class="eyebrow">Shubho Bibaho Host Tool (Private)</p>
-      <h1>Biye Personal Invite Generator</h1>
+      <p class="eyebrow">Shubho Bibaho Private Studio (Noindex)</p>
+      <h1>Biye Personal Invite Studio</h1>
       <p class="subtitle">
-        Create a constant, locked invitation link addressed personally to each guest or family—so
-        even when we cannot visit in person, the card feels handed directly to them.
+        Generates clean, trustworthy <code>?for=Guest-Name</code> invite links with a personalized
+        WhatsApp preview card and warm Bengali-ana invitation message.
       </p>
 
       <label for="guest-name-input">Invitee / Family Name (English or বাংলা)</label>
@@ -260,7 +281,7 @@
         class="name-input"
         type="text"
         maxlength="64"
-        placeholder="e.g. Sri Anirban Sen &amp; Family"
+        placeholder="e.g. Anirban Mama &amp; Family"
         autocomplete="off"
       />
 
@@ -287,19 +308,26 @@
         autocomplete="off"
       />
 
+      <label for="base-url-input">Live Cloudflare Site URL (for WhatsApp sharing)</label>
+      <input
+        id="base-url-input"
+        class="name-input"
+        type="url"
+        placeholder="https://biye.kaustabhsneha.workers.dev"
+        autocomplete="off"
+      />
+
+      <span class="field-label">Clean Personalized Invite URL</span>
       <div id="generated-url" class="url-box" aria-live="polite"></div>
 
+      <span class="field-label">WhatsApp Message Preview</span>
+      <div id="wa-preview" class="wa-preview"></div>
+
       <div class="btn-grid">
-        <button id="btn-copy" type="button" class="btn btn--primary">Copy Invite Link</button>
-        <a
-          id="btn-preview"
-          href="./index.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn"
-        >
-          Preview Card ↗
-        </a>
+        <button id="btn-copy" type="button" class="btn btn--primary">Copy Link Only</button>
+        <button id="btn-copy-message" type="button" class="btn btn--gold">
+          Copy WhatsApp Message
+        </button>
         <a
           id="btn-whatsapp"
           href="#"
@@ -307,7 +335,16 @@
           rel="noopener noreferrer"
           class="btn btn--wa"
         >
-          Send Personal WhatsApp Invite
+          Send via WhatsApp ↗
+        </a>
+        <a
+          id="btn-preview"
+          href="./"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn"
+        >
+          Preview Card Locally ↗
         </a>
       </div>
 
@@ -323,14 +360,20 @@
     </main>
 
     <script type="module">
-      import { encodeInviteToken } from './js/invite-token.js?v=17';
+      import { buildFriendlyInviteQuery } from './js/invite-token.js?v=18';
 
-      const STORAGE_KEY = 'ks_biye_invites_v1';
+      const STORAGE_KEY = 'ks_biye_invites_v2';
+      const BASE_URL_STORAGE_KEY = 'ks_biye_live_origin';
+      const DEFAULT_LIVE_ORIGIN = 'https://biye.kaustabhsneha.workers.dev';
+
       const inputEl = document.getElementById('guest-name-input');
       const noteEl = document.getElementById('guest-note-input');
+      const baseUrlEl = document.getElementById('base-url-input');
       const toneBtns = Array.from(document.querySelectorAll('.tone-btn'));
       const urlBox = document.getElementById('generated-url');
+      const waPreviewEl = document.getElementById('wa-preview');
       const copyBtn = document.getElementById('btn-copy');
+      const copyMsgBtn = document.getElementById('btn-copy-message');
       const previewLink = document.getElementById('btn-preview');
       const waLink = document.getElementById('btn-whatsapp');
       const statusEl = document.getElementById('copy-status');
@@ -340,26 +383,49 @@
 
       let currentTone = 'family';
 
-      function getBaseInviteUrl() {
-        return new URL('./index.html', window.location.href).href.split('?')[0];
+      function initBaseOrigin() {
+        const isLocal =
+          window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1' ||
+          window.location.protocol === 'file:';
+        const saved = localStorage.getItem(BASE_URL_STORAGE_KEY);
+        if (!isLocal && window.location.protocol === 'https:') {
+          baseUrlEl.value = window.location.origin;
+        } else {
+          baseUrlEl.value = saved || DEFAULT_LIVE_ORIGIN;
+        }
       }
 
-      function buildInviteUrl(name, tone, note) {
-        const base = getBaseInviteUrl();
-        const token = encodeInviteToken(name, tone, note);
-        return token ? `${base}?to=${encodeURIComponent(token)}` : base;
+      function getCleanLiveOrigin() {
+        const raw = (baseUrlEl.value || DEFAULT_LIVE_ORIGIN).trim().replace(/\/+$/, '');
+        return raw.startsWith('http://') || raw.startsWith('https://') ? raw : `https://${raw}`;
       }
 
-      function buildWhatsAppHref(name, url) {
+      function buildInviteUrls(name, tone, note) {
+        const query = buildFriendlyInviteQuery(name, tone, note);
+        const liveUrl = `${getCleanLiveOrigin()}/${query}`;
+        const localUrl = new URL(`./index.html${query}`, window.location.href).href;
+        return { liveUrl, localUrl, query };
+      }
+
+      function buildWhatsAppMessage(name, tone, url) {
         const clean = name.trim();
-        const greeting = clean ? `নমস্কার ${clean},` : 'নমস্কার,';
-        const text =
-          `${greeting}\n\n` +
-          `As we could not visit you in person to hand over the card, Sri Subir Bhattacharya & Srimati Mousumi Bhattacharya ` +
-          `warmly invite you to the Shubho Bibaho (শুভ বিবাহ) of their daughter Sneha with Kaustabh ` +
-          `on Monday, 22 February 2027 (7:00 PM IST) at The Prarthana Banquet, Chiriamore, Barrackpore.\n\n` +
-          `Please open your personal invitation here:\n${url}`;
-        return `https://wa.me/?text=${encodeURIComponent(text)}`;
+        const salutation = clean
+          ? tone === 'elder'
+            ? `🙏 নমস্কার শ্রদ্ধেয় *${clean}*,`
+            : tone === 'friend'
+              ? `🌸 প্রিয় *${clean}*,`
+              : `🙏 সাদর আমন্ত্রণ, *${clean}*,`
+          : '🙏 সাদর আমন্ত্রণ,';
+
+        return (
+          `॥ শুভ বিবাহ ॥\n\n` +
+          `${salutation}\n` +
+          `শ্রীযুক্ত সুবীর ভট্টাচার্য্য ও শ্রীমতী মৌসুমী ভট্টাচার্য্য সাদর আমন্ত্রণ জানাচ্ছেন তাঁদের একমাত্র কন্যা *স্নেহা*-র সহিত *কৌস্তভ*-এর শুভ পরিণয়ে।\n\n` +
+          `📅 *তারিখ:* সোমবার, ২২শে ফেব্রুয়ারী ২০২৭ (সন্ধ্যা ৭টা)\n` +
+          `📍 *স্থান:* প্রার্থনা ব্যাঙ্কোয়েট, চিড়িয়ামোড়, ব্যারাকপুর\n\n` +
+          `আপনার নামের ব্যক্তিগত আমন্ত্রণপত্রটি এখানে খুলুন:\n${url}`
+        );
       }
 
       function loadHistory() {
@@ -399,7 +465,7 @@
           copyOne.type = 'button';
           copyOne.className = 'mini-btn';
           copyOne.textContent = 'Copy';
-          copyOne.addEventListener('click', () => copyUrl(item.url, item.name));
+          copyOne.addEventListener('click', () => copyText(item.url, `Copied link for "${item.name}"!`));
 
           const openOne = document.createElement('a');
           openOne.className = 'mini-btn';
@@ -416,24 +482,25 @@
         });
       }
 
-      async function copyUrl(url, name) {
+      async function copyText(text, successMsg) {
         try {
-          await navigator.clipboard.writeText(url);
-          statusEl.textContent = name
-            ? `Copied locked invite link for "${name}"!`
-            : 'Copied default invite link!';
+          await navigator.clipboard.writeText(text);
+          statusEl.textContent = successMsg;
         } catch {
-          statusEl.textContent = 'Select and copy the URL box above.';
+          statusEl.textContent = 'Copy manually from the preview box above.';
         }
       }
 
       function updateView() {
         const name = inputEl.value;
         const note = noteEl.value;
-        const url = buildInviteUrl(name, currentTone, note);
-        urlBox.textContent = url;
-        previewLink.href = url;
-        waLink.href = buildWhatsAppHref(name, url);
+        const { liveUrl, localUrl } = buildInviteUrls(name, currentTone, note);
+        const waMsg = buildWhatsAppMessage(name, currentTone, liveUrl);
+
+        urlBox.textContent = liveUrl;
+        waPreviewEl.textContent = waMsg;
+        previewLink.href = localUrl;
+        waLink.href = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
         statusEl.textContent = '';
       }
 
@@ -447,20 +514,40 @@
         });
       });
 
+      baseUrlEl.addEventListener('input', () => {
+        localStorage.setItem(BASE_URL_STORAGE_KEY, getCleanLiveOrigin());
+        updateView();
+      });
+
       inputEl.addEventListener('input', updateView);
       noteEl.addEventListener('input', updateView);
 
       copyBtn.addEventListener('click', () => {
         const name = inputEl.value.trim();
-        const url = buildInviteUrl(name, currentTone, noteEl.value);
-        if (name) saveHistoryEntry(name, url);
-        copyUrl(url, name);
+        const { liveUrl } = buildInviteUrls(name, currentTone, noteEl.value);
+        if (name) saveHistoryEntry(name, liveUrl);
+        copyText(
+          liveUrl,
+          name ? `Copied clean link for "${name}"!` : 'Copied invitation link!'
+        );
+      });
+
+      copyMsgBtn.addEventListener('click', () => {
+        const name = inputEl.value.trim();
+        const { liveUrl } = buildInviteUrls(name, currentTone, noteEl.value);
+        if (name) saveHistoryEntry(name, liveUrl);
+        copyText(
+          buildWhatsAppMessage(name, currentTone, liveUrl),
+          name
+            ? `Copied full WhatsApp invitation message for "${name}"!`
+            : 'Copied WhatsApp invitation message!'
+        );
       });
 
       waLink.addEventListener('click', () => {
         const name = inputEl.value.trim();
-        const url = buildInviteUrl(name, currentTone, noteEl.value);
-        if (name) saveHistoryEntry(name, url);
+        const { liveUrl } = buildInviteUrls(name, currentTone, noteEl.value);
+        if (name) saveHistoryEntry(name, liveUrl);
       });
 
       clearBtn.addEventListener('click', () => {
@@ -468,6 +555,7 @@
         renderHistory();
       });
 
+      initBaseOrigin();
       updateView();
       renderHistory();
     </script>

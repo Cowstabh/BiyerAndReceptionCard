@@ -1,8 +1,12 @@
-// Compact UTF-8 safe opaque invite token encoder/decoder with integrity tag.
-// Encodes { n: guestName, t: tone ('family' | 'elder' | 'friend'), p: optionalPersonalNote }.
+// Clean human-readable invite link encoder/decoder with integrity tag.
+// Works identically in browsers and Cloudflare Workers (edge HTMLRewriter).
+// Produces trustworthy links like `/?for=Anirban-Mama-and-Family.f9x2k`
+// while preserving full backwards compatibility with legacy `?to=` links.
 
 const SALT = 'KS-240227-RP';
 const VALID_TONES = new Set(['family', 'elder', 'friend']);
+const TONE_CODES = { family: 'f', elder: 'e', friend: 'r' };
+const CODE_TO_TONE = { f: 'family', e: 'elder', r: 'friend' };
 
 function fnv1aHex(str) {
   let hash = 0x811c9dc5;
@@ -32,6 +36,27 @@ function fromBase64Url(b64url) {
   return bytes;
 }
 
+function nameToSlug(rawName) {
+  return rawName
+    .trim()
+    .replace(/\s*&\s*/g, ' and ')
+    .replace(/\./g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 64);
+}
+
+function slugToDisplayName(slug) {
+  return slug
+    .replace(/-and-/gi, ' & ')
+    .replace(/-/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 64);
+}
+
+// Legacy opaque ?to= encoder kept exported for backwards compatibility
 export function encodeInviteToken(rawName, tone = 'family', rawNote = '') {
   const name = (rawName || '').trim().slice(0, 64);
   if (!name) return '';
@@ -67,9 +92,71 @@ export function decodeInviteToken(token) {
       return { name, tone, note };
     }
 
-    // Backwards compatibility with plain string tokens
     return { name: text.slice(0, 64), tone: 'family', note: '' };
   } catch {
     return null;
   }
+}
+
+// Clean human-readable query builder: `?for=Anirban-Mama-and-Family.f9x2k` (+ optional `&m=...`)
+export function buildFriendlyInviteQuery(rawName, tone = 'family', rawNote = '') {
+  const cleanName = (rawName || '').trim().slice(0, 64);
+  if (!cleanName) return '';
+  const safeTone = VALID_TONES.has(tone) ? tone : 'family';
+  const note = (rawNote || '').trim().slice(0, 110);
+
+  const slug = nameToSlug(cleanName);
+  if (!slug) return '';
+
+  const noteEncoded = note ? toBase64Url(new TextEncoder().encode(note)) : '';
+  const toneCode = TONE_CODES[safeTone] || 'f';
+  const sig = fnv1aHex(`${SALT}:for:${slug}:${toneCode}:${noteEncoded}`);
+  const baseQuery = `?for=${encodeURIComponent(slug)}.${toneCode}${sig}`;
+  return noteEncoded ? `${baseQuery}&m=${noteEncoded}` : baseQuery;
+}
+
+export function decodeFriendlyForParam(forValue, noteParam = '') {
+  if (!forValue || typeof forValue !== 'string') return null;
+  const lastDot = forValue.lastIndexOf('.');
+  if (lastDot <= 0) return null;
+
+  const slug = forValue.slice(0, lastDot).trim();
+  const tag = forValue.slice(lastDot + 1).trim();
+  if (!slug || tag.length !== 6) return null;
+
+  const toneCode = tag[0];
+  const sig = tag.slice(1);
+  const tone = CODE_TO_TONE[toneCode];
+  if (!tone) return null;
+
+  const noteEncoded = (noteParam || '').trim();
+  if (fnv1aHex(`${SALT}:for:${slug}:${toneCode}:${noteEncoded}`) !== sig) return null;
+
+  const name = slugToDisplayName(slug);
+  if (!name) return null;
+
+  let note = '';
+  if (noteEncoded) {
+    try {
+      note = new TextDecoder().decode(fromBase64Url(noteEncoded)).trim().slice(0, 110);
+    } catch {
+      return null;
+    }
+  }
+
+  return { name, tone, note };
+}
+
+export function decodeInviteFromParams(searchParams) {
+  if (!searchParams) return null;
+  const forVal = searchParams.get('for');
+  if (forVal) {
+    const decoded = decodeFriendlyForParam(forVal, searchParams.get('m') || '');
+    if (decoded) return decoded;
+  }
+  const toVal = searchParams.get('to');
+  if (toVal) {
+    return decodeInviteToken(toVal);
+  }
+  return null;
 }

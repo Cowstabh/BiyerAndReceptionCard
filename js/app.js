@@ -1,6 +1,6 @@
-import { downloadIcsEvent, getGoogleCalendarUrl } from './calendar.js?v=17';
-import { BengaliWeddingAudio } from './audio.js?v=17';
-import { decodeInviteToken } from './invite-token.js?v=17';
+import { downloadIcsEvent, getGoogleCalendarUrl } from './calendar.js?v=18';
+import { BengaliWeddingAudio } from './audio.js?v=18';
+import { decodeInviteFromParams } from './invite-token.js?v=18';
 
 // Shubho Bibaho target: Monday, 22 February 2027, 7:00 PM IST (+05:30)
 const BIYE_TIMESTAMP = new Date('2027-02-22T19:00:00+05:30').getTime();
@@ -9,8 +9,7 @@ const PAGE_LABELS = ['গপ্পো', 'পরিচিতি', 'বাংল�
 
 function personalizeGuestGreeting() {
   const params = new URLSearchParams(window.location.search);
-  const token = params.get('to');
-  const invite = decodeInviteToken(token);
+  const invite = decodeInviteFromParams(params);
   const kickerEl = document.getElementById('envelope-kicker');
   const guestEl = document.getElementById('envelope-guest');
   const noteLeadEl = document.getElementById('personal-note-lead');
