@@ -8,7 +8,8 @@ const EVENT_DATA = {
   location: 'The Prarthana Banquet, S.N. Banerjee Road, Chiriamore, Barrackpore, Kolkata - 700120',
   description:
     'Sri Subir Bhattacharya & Srimati Mousumi Bhattacharya (Jayhind Pally, Barrackpore) warmly invite you to the Shubho Bibaho of their only daughter Sneha with Kaustabh.\\n' +
-    'Route: Get off at Barrackpore Rail Station, take an auto/toto to Chiriamore; beside HP Petrol Pump on S.N. Banerjee Road.'
+    'Route: Get off at Barrackpore Rail Station, take an auto/toto to Chiriamore; beside HP Petrol Pump on S.N. Banerjee Road.\\n' +
+    'Contact: 8910127159 (Subir Bhattacharya)'
 };
 
 function escapeIcsText(text) {
@@ -54,7 +55,8 @@ export function getGoogleCalendarUrl() {
     location: EVENT_DATA.location,
     details:
       'Sri Subir Bhattacharya & Srimati Mousumi Bhattacharya request the pleasure of your presence at the Shubho Bibaho of Sneha & Kaustabh.\n\n' +
-      'Route: From Barrackpore Rail Station towards Chiriamore, beside HP Petrol Pump on S.N. Banerjee Road.'
+      'Route: From Barrackpore Rail Station towards Chiriamore, beside HP Petrol Pump on S.N. Banerjee Road.\n' +
+      'Contact: 8910127159 (Subir Bhattacharya)'
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
