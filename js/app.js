@@ -1,6 +1,6 @@
-import { downloadIcsEvent, getGoogleCalendarUrl } from './calendar.js?v=16';
-import { BengaliWeddingAudio } from './audio.js?v=16';
-import { decodeInviteToken } from './invite-token.js?v=16';
+import { downloadIcsEvent, getGoogleCalendarUrl } from './calendar.js?v=17';
+import { BengaliWeddingAudio } from './audio.js?v=17';
+import { decodeInviteToken } from './invite-token.js?v=17';
 
 // Shubho Bibaho target: Monday, 22 February 2027, 7:00 PM IST (+05:30)
 const BIYE_TIMESTAMP = new Date('2027-02-22T19:00:00+05:30').getTime();
@@ -115,17 +115,17 @@ function initAtmosphere() {
   if (!layer) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const colors = ['#e67e22', '#f1b24a', '#f4d77b', '#f5cba7'];
-  for (let i = 0; i < 7; i += 1) {
+  const colors = ['#f39c12', '#ffd15c', '#c81d25', '#fff4df', '#e67e22'];
+  for (let i = 0; i < 9; i += 1) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 20 20');
     svg.setAttribute('width', String(13 + (i % 3) * 3));
     svg.setAttribute('height', String(13 + (i % 3) * 3));
     svg.classList.add('ambient-petal');
-    svg.style.left = `${8 + i * 13}%`;
-    svg.style.setProperty('--dur', `${12 + (i % 4) * 2.5}s`);
-    svg.style.setProperty('--delay', `${i * 1.6}s`);
-    svg.style.setProperty('--drift-x', `${i % 2 === 0 ? 40 : -36}px`);
+    svg.style.left = `${6 + i * 10.5}%`;
+    svg.style.setProperty('--dur', `${11 + (i % 4) * 2.4}s`);
+    svg.style.setProperty('--delay', `${i * 1.3}s`);
+    svg.style.setProperty('--drift-x', `${i % 2 === 0 ? 42 : -38}px`);
 
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     path.setAttribute('d', 'M10 1 C15 5, 17 12, 10 19 C3 12, 5 5, 10 1 Z');
@@ -148,14 +148,14 @@ function initAtmosphere() {
 
 function triggerBlessingsBurst() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const colors = ['#e67e22', '#f1c40f', '#a61c24', '#d98880', '#ebd07c'];
-  for (let i = 0; i < 18; i += 1) {
+  const colors = ['#f39c12', '#ffd15c', '#c81d25', '#ff6b6b', '#fff5e4'];
+  for (let i = 0; i < 20; i += 1) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 20 20');
     svg.setAttribute('width', '16');
     svg.setAttribute('height', '16');
     svg.classList.add('blessing-petal');
-    const angle = (Math.PI * 2 * i) / 18;
+    const angle = (Math.PI * 2 * i) / 20;
     const dist = 90 + Math.random() * 140;
     svg.style.setProperty('--bx', `${Math.round(Math.cos(angle) * dist)}px`);
     svg.style.setProperty('--by', `${Math.round(Math.sin(angle) * dist - 90)}px`);
@@ -312,7 +312,9 @@ function initCurtainAndBlessings(audio) {
     hasOpened = true;
 
     audio.playPageTurn('forward');
+    audio.playBlessingChime();
     audio.startMusic();
+    triggerBlessingsBurst();
 
     curtainStage.classList.add('is-parting');
     setTimeout(() => {
@@ -324,6 +326,13 @@ function initCurtainAndBlessings(audio) {
 
   if (openBtn) openBtn.addEventListener('click', partCurtains);
   if (medallionBtn) medallionBtn.addEventListener('click', partCurtains);
+
+  // Interactive Shubho Drishti Paan Pata replay on tap
+  document.querySelectorAll('.shubho-drishti-stage').forEach((stage) => {
+    stage.addEventListener('click', () => {
+      stage.classList.toggle('is-peeked');
+    });
+  });
 
   if (blessingBtn) {
     blessingBtn.addEventListener('click', () => {
